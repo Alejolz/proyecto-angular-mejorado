@@ -1,0 +1,51 @@
+<a class="skip-link" href="#website-content">Saltar al contenido</a>
+<header class="site-nav">
+  <a class="wordmark" routerLink="/" aria-label="Plataforma, inicio"
+    ><span class="brand-icon" aria-hidden="true">p<span>•</span></span
+    >plataforma<span class="brand-period">.</span></a
+  >
+  <nav aria-label="Navegación principal">
+    <a routerLink="/" fragment="funcionalidades">La plataforma</a>
+    <a routerLink="/" fragment="nosotros">Nosotros</a>
+    <a routerLink="/" fragment="preguntas">Preguntas</a>
+  </nav>
+  <a class="login-link" routerLink="/admin/login"
+    >Iniciar sesión <span aria-hidden="true">↗</span></a
+  >
+</header>
+<main id="website-content" tabindex="-1"><router-outlet /></main>
+<footer class="site-footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a class="wordmark" routerLink="/">plataforma<span class="brand-period">.</span></a>
+      <p>Tú pones el sabor.<br />Nosotros, la tecnología.</p>
+      <small>Nombre provisional de la plataforma.</small>
+    </div>
+    <div>
+      <h2>Explora</h2>
+      <a routerLink="/" fragment="funcionalidades">Funcionalidades</a
+      ><a routerLink="/" fragment="nosotros">Quiénes somos</a
+      ><a routerLink="/r/sabor-verde">Ver restaurante de ejemplo</a
+      ><a routerLink="/admin/login">Acceso para restaurantes</a>
+    </div>
+    <div>
+      <h2>Transparencia</h2>
+      <a routerLink="/privacidad">Tratamiento de datos</a
+      ><a routerLink="/terminos">Términos de uso</a
+      ><a routerLink="/cookies">Cookies y tecnologías</a>
+    </div>
+    <div>
+      <h2>Sigamos conectados</h2>
+      <p class="social-note">Muy pronto en nuestras redes.</p>
+      <ul class="social-list" aria-label="Redes sociales pendientes de publicación">
+        <li>Instagram <span>Próximamente</span></li>
+        <li>LinkedIn <span>Próximamente</span></li>
+        <li>Facebook <span>Próximamente</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© {{ year }} Plataforma. Hecho para conectar.</span
+    ><span>Una plataforma. Muchas historias de sabor.</span>
+  </div>
+</footer>

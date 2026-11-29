@@ -1,0 +1,61 @@
+:host { display: block; min-width: 0; padding-top: 25px; color: #26343f; }
+.page-heading { display: flex; align-items: end; justify-content: space-between; gap: 18px; padding-bottom: 19px; border-bottom: 1px solid #dfe4e7; }
+.page-eyebrow, .section-eyebrow { margin: 0 0 6px; color: #687680; font-size: 0.61rem; font-weight: 700; letter-spacing: 0.08em; }
+.page-heading h1 { margin: 0; font-family: var(--font-display); font-size: 1.8rem; font-weight: 600; line-height: 1.05; }
+.page-description { margin: 8px 0 0; color: #66737c; font-size: 0.74rem; }
+.report-demo-status { display: inline-flex; align-items: center; gap: 7px; color: #687680; font-size: 0.64rem; white-space: nowrap; }
+.report-demo-status span { width: 7px; height: 7px; border-radius: 50%; background: #98a3aa; }
+.report-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 14px 0; }
+.range-presets { display: inline-flex; gap: 3px; padding: 3px; border: 1px solid #dfe4e7; border-radius: 5px; background: #f6f7f8; }
+.range-presets button { min-height: 29px; padding: 0 9px; border: 0; border-radius: 3px; color: #59666f; background: transparent; font-size: 0.62rem; }
+.range-presets button:hover { background: #e9edef; }
+.range-presets .preset-active { color: #334b5b; background: #fff; box-shadow: 0 1px 3px rgb(24 36 45 / 12%); font-weight: 700; }
+.date-range { display: flex; align-items: center; gap: 8px; }
+.date-range label { color: #687680; font-size: 0.61rem; }
+.date-range input { min-height: 34px; padding: 5px 7px; border: 1px solid #cfd7dc; border-radius: 4px; color: #364650; background: #fff; font: inherit; font-size: 0.63rem; }
+.date-range input:focus { outline: 3px solid rgb(113 134 148 / 20%); border-color: #718694; }
+.date-range > span { color: #7c878e; font-size: 0.7rem; }
+.range-error { margin: -4px 0 12px; color: #913a34; font-size: 0.65rem; }
+.demo-notice { display: flex; align-items: flex-start; gap: 9px; margin: 0 0 14px; padding: 9px 11px; border: 1px solid #dfe4e7; border-radius: 5px; color: #5d6871; background: #f9fafb; }
+.demo-notice > span { display: grid; place-items: center; width: 16px; height: 16px; flex: 0 0 16px; border: 1px solid #aab4bb; border-radius: 50%; font-size: 0.61rem; font-weight: 700; }
+.demo-notice p { margin: 0; font-size: 0.63rem; line-height: 1.45; }
+.demo-notice strong { color: #3c4b56; }
+.metric-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid #dfe4e7; border-bottom: 1px solid #dfe4e7; background: #fff; }
+.metric { display: grid; gap: 5px; min-width: 0; padding: 15px 16px; border-right: 1px solid #e5e9eb; }
+.metric:last-child { border-right: 0; }
+.metric > span { color: #65717a; font-size: 0.64rem; }
+.metric strong { overflow: hidden; color: #2b3f4d; font-size: 1.15rem; font-weight: 600; text-overflow: ellipsis; }
+.metric small { color: #77828a; font-size: 0.58rem; }
+.report-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(250px, 0.8fr); gap: 16px; margin-top: 16px; }
+.report-panel { min-width: 0; padding: 15px; border: 1px solid #dfe4e7; border-radius: 5px; background: #fff; }
+.panel-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.panel-heading h2 { margin: 0; color: #2b3943; font-size: 0.78rem; }
+.panel-heading > span { color: #727e87; font-size: 0.59rem; }
+.panel-heading .section-eyebrow { margin-bottom: 4px; }
+.sales-chart { display: flex; align-items: stretch; gap: 3px; height: 182px; overflow-x: auto; margin-top: 18px; padding-bottom: 3px; border-bottom: 1px solid #dfe4e7; scrollbar-width: thin; }
+.chart-day { display: grid; grid-template-rows: 1fr 24px; flex: 1 0 23px; min-width: 23px; }
+.bar-area { display: flex; align-items: end; justify-content: center; height: 100%; padding: 0 3px; }
+.sales-bar { width: 100%; min-height: 3px; border-radius: 2px 2px 0 0; background: #768b98; transition: height 140ms ease; }
+.sales-bar.bar-empty { background: #e7ebed; }
+.chart-label { overflow: hidden; padding-top: 5px; color: #75818a; font-size: 0.52rem; text-align: center; white-space: nowrap; }
+.product-ranking { display: grid; gap: 12px; margin: 17px 0 0; padding: 0; list-style: none; }
+.product-ranking li { display: grid; gap: 5px; }
+.product-ranking-head { display: flex; justify-content: space-between; gap: 8px; }
+.product-ranking-head strong { overflow: hidden; color: #3b4a54; font-size: 0.62rem; text-overflow: ellipsis; white-space: nowrap; }
+.product-ranking-head span, .product-ranking small { color: #748089; font-size: 0.56rem; }
+.ranking-track { height: 5px; overflow: hidden; border-radius: 3px; background: #e9edef; }
+.ranking-track span { display: block; height: 100%; border-radius: inherit; background: #788d99; }
+.empty-report { display: grid; place-items: center; min-height: 120px; margin: 0; color: #748089; font-size: 0.66rem; }
+.orders-panel { margin-top: 16px; }
+.orders-table-wrap { overflow-x: auto; margin-top: 11px; }
+table { width: 100%; border-collapse: collapse; text-align: left; }
+th { padding: 8px 10px; border-top: 1px solid #e3e8ea; border-bottom: 1px solid #e3e8ea; color: #6d7981; background: #f8f9fa; font-size: 0.58rem; font-weight: 700; }
+td { padding: 9px 10px; border-bottom: 1px solid #edf0f1; color: #46545e; font-size: 0.61rem; white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+button:focus-visible, a:focus-visible { outline: 3px solid #768d9d; outline-offset: 2px; }
+.sales-data { margin-top: 14px; color: #46545e; font-size: 0.8125rem; }
+.sales-data summary { cursor: pointer; padding: 8px 0; }
+.sales-data summary:focus-visible { outline: 3px solid #344a5b; outline-offset: 2px; }
+.sales-data ul { display: grid; gap: 6px; padding-left: 20px; }
+@media (max-width: 850px) { .metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .metric:nth-child(2) { border-right: 0; } .metric:nth-child(-n+2) { border-bottom: 1px solid #e5e9eb; } .report-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 620px) { :host { padding-top: 19px; } .page-heading { align-items: flex-start; flex-direction: column; } .report-toolbar { align-items: flex-start; flex-direction: column; } .date-range { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto minmax(0, 1fr); width: 100%; } .date-range input { width: 100%; min-width: 0; } .metric { padding: 12px; } .metric strong { font-size: 1rem; } .report-panel { padding: 12px; } }

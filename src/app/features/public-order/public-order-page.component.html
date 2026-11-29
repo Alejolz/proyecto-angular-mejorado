@@ -1,0 +1,342 @@
+@if (!restaurantExists()) {
+  <main class="restaurant-unavailable" aria-labelledby="unavailable-title">
+    <h1 id="unavailable-title">Restaurante no disponible</h1>
+    <p>No encontramos una carta publicada para este enlace. Revisa la dirección o explora nuestro restaurante de ejemplo.</p>
+    <a routerLink="/r/sabor-verde">Ver carta de demostración</a>
+    <a routerLink="/">Volver al inicio</a>
+  </main>
+} @else {
+<a class="skip-link" href="#menu-title">Saltar a la carta</a>
+<header class="site-header">
+  <div class="brand">
+    @if (restaurant.logoUrl; as logoUrl) {
+      <img
+        class="brand-logo"
+        [ngSrc]="logoUrl"
+        width="48"
+        height="48"
+        priority
+        [alt]="'Logo de ' + restaurant.name"
+      />
+    } @else {
+      <span class="brand-mark" aria-hidden="true">{{ restaurantInitials }}</span>
+    }
+    <span class="brand-copy">
+      <span class="brand-kicker">CARTA DIGITAL</span>
+      <strong>{{ restaurant.name }}</strong>
+    </span>
+  </div>
+
+  <button class="header-order" type="button" aria-label="Ver tu pedido" (click)="openMobileCart()">
+    <svg
+      width="20"
+      height="20"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.7"
+      aria-hidden="true"
+    >
+      <path d="M5 7h14l1 14H4L5 7Z" />
+      <path d="M8 8V6a4 4 0 0 1 8 0v2" />
+    </svg>
+    <span class="header-order-label">Tu pedido</span>
+    <span class="cart-badge" aria-live="polite">{{ itemCount() }}</span>
+  </button>
+</header>
+
+<main id="inicio" class="page-shell">
+  <div class="order-layout">
+    <section id="menu" class="menu-section" aria-labelledby="menu-title">
+      <div class="section-heading">
+        <div>
+          <h1 id="menu-title" tabindex="-1">Nuestra carta</h1>
+          <p class="menu-intro">Elige tus productos y arma tu pedido.</p>
+        </div>
+      </div>
+
+      <div class="category-tabs" role="group" aria-label="Filtrar menú por categoría">
+        @for (category of categories(); track category.id) {
+          <button
+            class="category-tab"
+            [class.category-tab-active]="selectedCategory() === category.id"
+            [attr.aria-pressed]="selectedCategory() === category.id"
+            type="button"
+            (click)="selectCategory(category.id)"
+          >
+            <span aria-hidden="true">{{ category.icon }}</span>
+            {{ category.name }}
+          </button>
+        }
+      </div>
+
+      <div class="menu-grid" aria-live="polite">
+        @for (item of visibleItems(); track item.id) {
+          <article class="product-card">
+            <div class="product-image-wrap">
+              @if (unavailableImages().has(item.id)) {
+                <span class="image-fallback" role="img" [attr.aria-label]="'Imagen no disponible de ' + item.name">
+                  <span aria-hidden="true">🍽</span>
+                </span>
+              } @else {
+              <img
+                class="product-image"
+                [ngSrc]="item.image"
+                width="240"
+                height="240"
+                [alt]="item.imageAlt"
+                (error)="markImageUnavailable(item.id)"
+              />
+              }
+            </div>
+            <div class="product-details">
+              @if (item.badge) {
+                <span class="product-badge">{{ item.badge }}</span>
+              }
+              <div class="product-heading">
+                <h2>{{ item.name }}</h2>
+              </div>
+              <p>{{ item.description }}</p>
+              <div class="product-actions">
+                <span class="product-price">{{ formatPrice(item.price) }}</span>
+                @if ((quantities()[item.id] ?? 0) === 0) {
+                  <button
+                    class="add-button"
+                    type="button"
+                    [attr.aria-label]="'Agregar ' + item.name"
+                    (click)="changeQuantity(item.id, 1)"
+                  >
+                    <span aria-hidden="true">+</span> Agregar
+                  </button>
+                } @else {
+                  <div
+                    class="quantity-control"
+                    role="group"
+                    [attr.aria-label]="'Cantidad de ' + item.name"
+                  >
+                    <button
+                      type="button"
+                      [attr.aria-label]="'Restar uno de ' + item.name"
+                      (click)="changeQuantity(item.id, -1)"
+                    >
+                      −
+                    </button>
+                    <span aria-live="polite">{{ quantities()[item.id] }}</span>
+                    <button
+                      type="button"
+                      [attr.aria-label]="'Agregar otro ' + item.name"
+                      (click)="changeQuantity(item.id, 1)"
+                    >
+                      +
+                    </button>
+                  </div>
+                }
+              </div>
+            </div>
+          </article>
+        } @empty {
+          <p class="menu-empty">No hay productos disponibles en esta categoría.</p>
+        }
+      </div>
+    </section>
+
+    @if (isMobile() && mobileCartOpen()) {
+      <button
+        class="cart-scrim"
+        type="button"
+        aria-label="Cerrar resumen del pedido"
+        (click)="closeMobileCart()"
+      ></button>
+    }
+
+    @if (!isMobile() || mobileCartOpen()) {
+      <aside
+        id="pedido"
+        class="cart-panel"
+        [class.cart-panel-open]="mobileCartOpen()"
+        [attr.role]="isMobile() ? 'dialog' : null"
+        [attr.aria-modal]="isMobile() ? 'true' : null"
+        aria-labelledby="cart-title"
+        [cdkTrapFocus]="isMobile()"
+        [cdkTrapFocusAutoCapture]="isMobile()"
+        (keydown.escape)="closeMobileCart()"
+      >
+        <div class="cart-heading">
+          <div>
+            <h2 id="cart-title">
+              Tu pedido <span class="cart-count">({{ itemCount() }})</span>
+            </h2>
+          </div>
+          <button
+            class="close-cart"
+            type="button"
+            aria-label="Cerrar pedido"
+            cdkFocusInitial
+            (click)="closeMobileCart()"
+          >
+            ×
+          </button>
+        </div>
+
+        @if (cartItems().length === 0) {
+          <div class="cart-empty">
+            <span class="empty-illustration" aria-hidden="true">🥬</span>
+            <p>Tu pedido está vacío</p>
+            <span>Agrega productos de la carta para empezar.</span>
+          </div>
+        } @else {
+          <ul class="cart-lines" aria-label="Productos seleccionados">
+            @for (item of cartItems(); track item.id) {
+              <li class="cart-line">
+                <div class="cart-line-copy">
+                  <span class="cart-line-name">{{ item.name }}</span>
+                  <span class="cart-line-price">{{ formatPrice(item.price * item.quantity) }}</span>
+                </div>
+                <div
+                  class="quantity-control cart-quantity"
+                  role="group"
+                  [attr.aria-label]="'Cantidad de ' + item.name"
+                >
+                  <button
+                    type="button"
+                    [attr.aria-label]="'Restar uno de ' + item.name"
+                    (click)="changeQuantity(item.id, -1)"
+                  >
+                    −
+                  </button>
+                  <span aria-live="polite">{{ item.quantity }}</span>
+                  <button
+                    type="button"
+                    [attr.aria-label]="'Agregar otro ' + item.name"
+                    (click)="changeQuantity(item.id, 1)"
+                  >
+                    +
+                  </button>
+                </div>
+              </li>
+            }
+          </ul>
+
+          <div class="dessert-offer" aria-live="polite">
+            @if (dessertGiftAvailable()) {
+              <div class="dessert-offer-copy">
+                <span class="gift-icon" aria-hidden="true">✳</span>
+                <span
+                  ><strong>¡Postre de regalo!</strong
+                  ><small>Una torta de tres leches para ti.</small></span
+                >
+              </div>
+              <button
+                class="gift-toggle"
+                type="button"
+                [attr.aria-pressed]="dessertGiftAdded()"
+                (click)="toggleDessertGift()"
+              >
+                {{ dessertGiftAdded() ? 'Quitar' : 'Sumar regalo' }}
+              </button>
+            } @else {
+              <div class="dessert-offer-copy">
+                <span class="gift-icon" aria-hidden="true">✳</span>
+                <span
+                  ><strong>Un detalle de la casa</strong
+                  ><small
+                    >Agrega {{ formatPrice(amountToDessert()) }} más y recibe un postre.</small
+                  ></span
+                >
+              </div>
+              <div
+                class="promo-track"
+                role="progressbar"
+                aria-label="Progreso para recibir postre de regalo"
+                [attr.aria-valuenow]="dessertProgress()"
+                aria-valuemin="0"
+                aria-valuemax="100"
+              >
+                <span [style.width.%]="dessertProgress()"></span>
+              </div>
+            }
+          </div>
+        }
+
+        @if (cartItems().length > 0) {
+          <fieldset class="delivery-fieldset">
+            <legend>Zona de domicilio</legend>
+            @for (zone of deliveryZones; track zone.id) {
+              <label
+                class="delivery-option"
+                [class.delivery-option-selected]="selectedZoneId() === zone.id"
+              >
+                <input
+                  type="radio"
+                  name="delivery-zone"
+                  [value]="zone.id"
+                  [checked]="selectedZoneId() === zone.id"
+                  (change)="selectZone(zone.id)"
+                />
+                <span class="radio-custom" aria-hidden="true"></span>
+                <span class="zone-copy"
+                  ><strong>{{ zone.name }}</strong
+                  ><small>{{ zone.detail }}</small></span
+                >
+                <span class="zone-price">{{ formatPrice(zone.price) }}</span>
+              </label>
+            }
+          </fieldset>
+          @if (!selectedZone()) {
+            <p class="delivery-hint">Elige una zona para calcular el total y continuar.</p>
+          }
+
+          <div class="order-totals" aria-live="polite">
+            <div>
+              <span>Subtotal</span><strong>{{ formatPrice(subtotal()) }}</strong>
+            </div>
+            <div>
+              <span>Domicilio</span
+              ><strong>{{
+                selectedZone() ? formatPrice(selectedZone()!.price) : 'Por elegir'
+              }}</strong>
+            </div>
+            @if (dessertGiftAvailable() && dessertGiftAdded()) {
+              <div class="gift-total">
+                <span>Torta de tres leches</span><strong>De regalo</strong>
+              </div>
+            }
+            <div class="grand-total">
+              <span>Total</span><strong>{{ formatPrice(total()) }}</strong>
+            </div>
+          </div>
+
+          <button
+            class="confirm-button"
+            type="button"
+            [disabled]="!canConfirmOrder()"
+            (click)="confirmOrder()"
+          >
+            <span>Continuar por WhatsApp</span><span aria-hidden="true">↗</span>
+          </button>
+          <p class="secure-note">
+            <span aria-hidden="true">✓</span> Revisaremos tu pedido contigo por WhatsApp
+          </p>
+          @if (orderError()) { <p class="order-error" role="alert">{{ orderError() }}</p> }
+        }
+      </aside>
+    }
+  </div>
+</main>
+
+@if (itemCount() > 0) {
+  <div class="mobile-order-bar">
+    <span
+      ><strong>{{ itemCount() }}</strong> {{ itemCount() === 1 ? 'producto' : 'productos'
+      }}<small>{{ formatPrice(subtotal()) }} <span>+ domicilio</span></small></span
+    >
+    <button type="button" (click)="openMobileCart()">
+      Ver pedido <span aria-hidden="true">→</span>
+    </button>
+  </div>
+}
+
+<footer class="site-footer">
+  <span>{{ restaurant.name }} · Pedidos por WhatsApp</span>
+</footer>
+}

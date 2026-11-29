@@ -1,0 +1,89 @@
+<section class="page-heading" aria-labelledby="connection-title">
+  <div>
+    <p class="page-eyebrow">CANALES / WHATSAPP</p>
+    <h1 id="connection-title">Conexión de WhatsApp</h1>
+    <p class="page-description">Vincula el número del restaurante con autorización oficial de Meta.</p>
+  </div>
+  <span class="connection-status" [class.connection-active]="isConnected()"><span aria-hidden="true"></span>{{ isConnected() ? 'Conectado' : 'Sin conectar' }}</span>
+</section>
+
+<div class="demo-notice" role="note">
+  <span aria-hidden="true">i</span>
+  <p><strong>Integración pendiente.</strong> Esta pantalla aún no inicia sesión con Meta ni vincula números; requiere configurar la Meta App, permisos aprobados, backend y webhooks.</p>
+</div>
+
+<section class="business-assets" aria-labelledby="ownership-title">
+  <div class="section-heading">
+    <div><p class="section-eyebrow">TUS ACTIVOS</p><h2 id="ownership-title">El número sigue siendo del restaurante</h2></div>
+  </div>
+  <p>El restaurante autoriza a la plataforma desde Meta. Nunca compartas contraseñas de Facebook, códigos de verificación ni tokens.</p>
+  <div class="asset-facts">
+    <span><strong>WABA</strong> Propiedad del restaurante</span>
+    <span><strong>Número</strong> Administrado por el restaurante</span>
+    <span><strong>Acceso</strong> Revocable desde Meta</span>
+  </div>
+</section>
+
+<section class="mode-section" aria-labelledby="mode-title">
+  <div class="section-heading">
+    <div><p class="section-eyebrow">ELIGE CÓMO CONECTAR</p><h2 id="mode-title">¿Cómo usa hoy el restaurante ese número?</h2><p>La disponibilidad final depende de la elegibilidad que confirme Meta en el alta.</p></div>
+  </div>
+
+  <div class="mode-options" role="radiogroup" aria-labelledby="mode-title">
+    <label class="mode-option" [class.mode-option-selected]="selectedMode() === 'cloud-api'">
+      <input type="radio" name="connection-mode" value="cloud-api" [checked]="selectedMode() === 'cloud-api'" (change)="selectMode('cloud-api')" />
+      <span class="radio-mark" aria-hidden="true"></span>
+      <span class="mode-copy"><strong>Conectar un número a Cloud API</strong><small>Para un número nuevo o uno que se migrará a la plataforma. Los mensajes se gestionarán desde el POS.</small></span>
+      <span class="mode-tag">API</span>
+    </label>
+
+    <label class="mode-option" [class.mode-option-selected]="selectedMode() === 'coexistence'">
+      <input type="radio" name="connection-mode" value="coexistence" [checked]="selectedMode() === 'coexistence'" (change)="selectMode('coexistence')" />
+      <span class="radio-mark" aria-hidden="true"></span>
+      <span class="mode-copy"><strong>Conservar WhatsApp Business App (coexistencia)</strong><small>Permite usar la app del teléfono y Cloud API con el mismo número cuando Meta lo habilita.</small></span>
+      <span class="mode-tag">APP + API</span>
+    </label>
+  </div>
+
+  @if (selectedMode() === 'coexistence') {
+    <aside class="coexistence-notice" aria-label="Requisitos de coexistencia">
+      <strong>Antes de elegir coexistencia</strong>
+      <ul>
+        <li>El número debe usar WhatsApp Business App 2.24.17 o posterior y ser elegible en el flujo de Meta. Nuestra plataforma también debe cumplir los requisitos de Tech Provider/Solution Partner y webhooks.</li>
+        <li>El restaurante confirma la vinculación desde el teléfono y decide si comparte el historial. Si lo comparte, Meta exige iniciar la sincronización dentro de las 24 horas del onboarding.</li>
+        <li>Los chats individuales y contactos pueden sincronizarse con permiso; los grupos no. Algunas funciones de la app no están disponibles por Cloud API.</li>
+        <li>Los dispositivos vinculados pueden necesitar reconectarse; ciertos clientes complementarios no generan eventos que la plataforma pueda mostrar.</li>
+        <li>El uso por Cloud API conserva sus reglas de ventana de atención, plantillas y cobros; coexistencia no las elimina.</li>
+      </ul>
+      <a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/embedded-signup/onboarding-business-app-users" target="_blank" rel="noopener">Requisitos oficiales de coexistencia ↗</a>
+    </aside>
+  }
+
+  <div class="connect-actions">
+    <button class="connect-button" type="button" [disabled]="isConnected()" (click)="startMetaSignup()">
+      {{ selectedMode() === 'coexistence' ? 'Continuar con coexistencia' : 'Conectar con Meta' }} <span aria-hidden="true">↗</span>
+    </button>
+    <span>La conexión real se activará cuando el onboarding oficial esté configurado.</span>
+  </div>
+</section>
+
+<section class="after-connection" aria-labelledby="after-connection-title">
+  <p class="section-eyebrow">DESPUÉS DE CONECTAR</p>
+  <h2 id="after-connection-title">Configura lo que ocurre en las conversaciones</h2>
+  <p>Los mensajes automáticos, horarios y avisos de pedidos se administran por separado.</p>
+  <a routerLink="/admin/whatsapp/messages">Ir a mensajes automáticos <span aria-hidden="true">→</span></a>
+</section>
+
+<dialog #metaSetupDialog class="meta-dialog" aria-labelledby="meta-dialog-title">
+  <div class="dialog-content">
+    <p class="section-eyebrow">{{ selectedMode() === 'coexistence' ? 'COEXISTENCIA' : 'CLOUD API' }} · META</p>
+    <h2 id="meta-dialog-title">El inicio de sesión con Meta todavía no está integrado</h2>
+    @if (selectedMode() === 'coexistence') {
+      <p>Al habilitarlo, Embedded Signup debe estar configurado para incorporar usuarios de WhatsApp Business App. El backend deberá procesar los eventos de sesión, verificar `is_on_biz_app` y sincronizar historial/contactos si el restaurante da permiso.</p>
+    } @else {
+      <p>Al habilitarlo, el restaurante completará Embedded Signup v4 y autorizará su WABA y número. El backend intercambiará el código y registrará los webhooks de forma segura.</p>
+    }
+    <p class="dialog-note">Por ahora el estado sigue siendo “Sin conectar”. No solicites ni guardes aquí contraseñas o códigos de Meta.</p>
+    <button class="connect-button" type="button" (click)="closeMetaSetup()">Entendido</button>
+  </div>
+</dialog>

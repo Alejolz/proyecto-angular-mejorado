@@ -1,0 +1,92 @@
+<section class="page-heading" aria-labelledby="couriers-title">
+  <div>
+    <p class="page-eyebrow">OPERACIÓN / EQUIPO DE ENTREGA</p>
+    <h1 id="couriers-title">Domiciliarios</h1>
+    <p class="page-description">Administra quién puede recibir asignaciones de entrega.</p>
+  </div>
+  <div class="courier-summary" aria-label="Resumen de domiciliarios">
+    <span><strong>{{ activeCount() }}</strong> activos</span>
+    <span><strong>{{ inactiveCount() }}</strong> pausados</span>
+  </div>
+</section>
+
+<div class="demo-notice" role="note">
+  <span aria-hidden="true">i</span>
+  <p><strong>Datos de demostración.</strong> Los perfiles y cambios se guardan solo en memoria hasta conectar la base de datos.</p>
+</div>
+
+<div class="courier-layout">
+  <section class="courier-list-section" aria-labelledby="courier-list-title">
+    <div class="section-heading">
+      <div><h2 id="courier-list-title">Equipo de entrega</h2><p>Activa o pausa la disponibilidad de cada persona.</p></div>
+      <span class="total-count">{{ couriers().length }}</span>
+    </div>
+
+    @if (couriers().length === 0) {
+      <div class="empty-list"><strong>Aún no hay domiciliarios</strong><span>Agrega el primer perfil con el formulario.</span></div>
+    } @else {
+      <ul class="courier-list">
+        @for (courier of couriers(); track courier.id) {
+          <li class="courier-row">
+            <span class="courier-avatar" aria-hidden="true">{{ courier.name.slice(0, 1).toUpperCase() }}</span>
+            <div class="courier-details">
+              <strong>{{ courier.name }}</strong>
+              <span>{{ courier.phone }}</span>
+            </div>
+            <span class="courier-transport">{{ courier.transport }}</span>
+            <span class="courier-zone">{{ courier.zone }}</span>
+            <span class="status-label" [class.status-paused]="!courier.active">{{ courier.active ? 'Activo' : 'Pausado' }}</span>
+            <div class="row-actions">
+              <button class="text-button" type="button" [attr.aria-pressed]="courier.active" (click)="toggleActive(courier.id)">{{ courier.active ? 'Pausar' : 'Activar' }}</button>
+              <button class="remove-button" type="button" [attr.aria-label]="'Eliminar a ' + courier.name" (click)="removeCourier(courier.id)">Eliminar</button>
+            </div>
+          </li>
+        }
+      </ul>
+    }
+  </section>
+
+  <section class="add-courier-section" aria-labelledby="add-courier-title">
+    <div class="section-heading"><div><p class="form-eyebrow">NUEVO PERFIL</p><h2 id="add-courier-title">Agregar domiciliario</h2></div></div>
+    <form class="courier-form" [formRoot]="courierForm">
+      <div class="form-field">
+        <label for="courier-name">Nombre completo</label>
+        <input id="courier-name" type="text" autocomplete="name" placeholder="Nombre del domiciliario" [formField]="courierForm.name"  [attr.aria-invalid]="courierForm.name().touched() && courierForm.name().invalid() ? 'true' : null" [attr.aria-describedby]="courierForm.name().touched() && courierForm.name().invalid() ? 'courier-name-errors' : null" />
+        @if (courierForm.name().touched() && courierForm.name().invalid()) {
+          <ul id="courier-name-errors" class="field-errors"><li>{{ courierForm.name().errors()[0]?.message }}</li></ul>
+        }
+      </div>
+
+      <div class="form-field">
+        <label for="courier-phone">Teléfono</label>
+        <input id="courier-phone" type="tel" autocomplete="tel" placeholder="300 000 0000" [formField]="courierForm.phone"  [attr.aria-invalid]="courierForm.phone().touched() && courierForm.phone().invalid() ? 'true' : null" [attr.aria-describedby]="courierForm.phone().touched() && courierForm.phone().invalid() ? 'courier-phone-errors' : null" />
+        @if (courierForm.phone().touched() && courierForm.phone().invalid()) {
+          <ul id="courier-phone-errors" class="field-errors">
+            @for (error of courierForm.phone().errors(); track error.kind) { <li>{{ error.message }}</li> }
+          </ul>
+        }
+      </div>
+
+      <div class="form-field">
+        <label for="courier-transport">Medio de transporte</label>
+        <select id="courier-transport" [formField]="courierForm.transport">
+          <option value="Moto">Moto</option>
+          <option value="Bicicleta">Bicicleta</option>
+          <option value="Carro">Carro</option>
+        </select>
+      </div>
+
+      <div class="form-field">
+        <label for="courier-zone">Zona asignada</label>
+        <input id="courier-zone" type="text" placeholder="Ej. Zona norte o todas las zonas" [formField]="courierForm.zone"  [attr.aria-invalid]="courierForm.zone().touched() && courierForm.zone().invalid() ? 'true' : null" [attr.aria-describedby]="courierForm.zone().touched() && courierForm.zone().invalid() ? 'courier-zone-errors' : null" />
+        @if (courierForm.zone().touched() && courierForm.zone().invalid()) {
+          <ul id="courier-zone-errors" class="field-errors"><li>{{ courierForm.zone().errors()[0]?.message }}</li></ul>
+        }
+      </div>
+
+      <button class="primary-button" type="submit" [disabled]="courierForm().submitting()">
+        {{ courierForm().submitting() ? 'Agregando…' : 'Agregar al equipo' }}
+      </button>
+    </form>
+  </section>
+</div>

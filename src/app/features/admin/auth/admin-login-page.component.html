@@ -1,0 +1,67 @@
+<main class="login-page">
+  <div class="login-brand" aria-label="Portal administrativo de restaurantes">
+    <span class="login-mark" aria-hidden="true">R</span>
+    <span><strong>Portal de restaurantes</strong><small>ACCESO ADMINISTRATIVO</small></span>
+  </div>
+
+  <section class="login-panel" aria-labelledby="login-title">
+    <p class="login-eyebrow">PORTAL DEL RESTAURANTE</p>
+    <h1 id="login-title">Iniciar sesión</h1>
+    <p class="login-description">Accede para administrar tu carta y tus pedidos.</p>
+
+    <div class="login-demo-note" role="note">
+      <strong>Acceso de demostración</strong>
+      <span>Usa cualquier correo válido y una contraseña de 8 caracteres o más. No se verifica identidad.</span>
+    </div>
+
+    <form [formRoot]="loginForm" class="login-form">
+      <div class="login-field">
+        <label for="admin-email">Correo electrónico</label>
+        <input
+          id="admin-email"
+          type="email"
+          autocomplete="username"
+          placeholder="nombre@restaurante.com"
+          [formField]="loginForm.email"
+          [attr.aria-invalid]="loginForm.email().touched() && loginForm.email().invalid() ? 'true' : null"
+          [attr.aria-describedby]="loginForm.email().touched() && loginForm.email().invalid() ? 'email-errors' : null"
+        />
+        @if (loginForm.email().touched() && loginForm.email().invalid()) {
+          <ul id="email-errors" class="field-errors">
+            @for (error of loginForm.email().errors(); track error.kind) {
+              <li>{{ error.message }}</li>
+            }
+          </ul>
+        }
+      </div>
+
+      <div class="login-field">
+        <label for="admin-password">Contraseña</label>
+        <input
+          id="admin-password"
+          type="password"
+          autocomplete="current-password"
+          placeholder="Mínimo 8 caracteres"
+          [formField]="loginForm.password"
+          [attr.aria-invalid]="loginForm.password().touched() && loginForm.password().invalid() ? 'true' : null"
+          [attr.aria-describedby]="loginForm.password().touched() && loginForm.password().invalid() ? 'password-errors' : null"
+        />
+        @if (loginForm.password().touched() && loginForm.password().invalid()) {
+          <ul id="password-errors" class="field-errors">
+            @for (error of loginForm.password().errors(); track error.kind) {
+              <li>{{ error.message }}</li>
+            }
+          </ul>
+        }
+      </div>
+
+      <button class="login-submit" type="submit" [disabled]="loginForm().submitting()">
+        {{ loginForm().submitting() ? 'Ingresando…' : 'Ingresar al panel' }}
+      </button>
+    </form>
+
+    <a class="public-page-link" routerLink="/">Volver a la página principal</a>
+  </section>
+
+  <footer class="login-footer">Entorno de demostración · La sesión se cierra al recargar la aplicación.</footer>
+</main>

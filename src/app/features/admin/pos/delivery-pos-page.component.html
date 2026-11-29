@@ -1,0 +1,128 @@
+<section class="page-heading" aria-labelledby="pos-title">
+  <div>
+    <p class="page-eyebrow">OPERACIÓN / DOMICILIOS</p>
+    <h1 id="pos-title">Pedidos en curso</h1>
+    <p class="page-description">Mueve cada pedido por las etapas de preparación y entrega.</p>
+  </div>
+  <span class="active-order-count"><strong>{{ activeOrderCount() }}</strong> activos</span>
+</section>
+
+<div class="sample-notice" role="note">
+  <span aria-hidden="true">i</span>
+  <p><strong>Vista de demostración.</strong> Las tarjetas son ejemplos para mostrar el flujo; todavía no son pedidos reales y los cambios de estado solo viven en esta sesión.</p>
+</div>
+
+<section class="board-section" aria-label="Tablero de pedidos por estado">
+  <div class="board-toolbar">
+    <button class="delivered-filter" type="button" [attr.aria-pressed]="showDelivered()" (click)="toggleDelivered()">
+      {{ showDelivered() ? 'Ocultar entregados' : 'Ver entregados' }}
+      <span>{{ deliveredCount() }}</span>
+    </button>
+
+    <form class="add-status-form" [formRoot]="statusForm" aria-label="Agregar un estado al flujo">
+      <label class="visually-hidden" for="new-status-title">Nombre del nuevo estado</label>
+      <input id="new-status-title" type="text" placeholder="Nuevo estado" [formField]="statusForm.title" [attr.aria-invalid]="statusForm.title().touched() && statusForm.title().invalid() ? 'true' : null" [attr.aria-describedby]="statusForm.title().touched() && statusForm.title().invalid() ? 'status-errors' : null" />
+      <button type="submit">Agregar estado</button>
+    </form>
+    @if (statusForm.title().touched() && statusForm.title().invalid()) {
+      <span id="status-errors" class="status-form-error" role="status">{{ statusForm.title().errors()[0]?.message }}</span>
+    }
+  </div>
+
+  <div class="board-scroll" tabindex="0" aria-label="Desplaza horizontalmente para recorrer todos los estados">
+    <div class="order-board" cdkDropListGroup>
+      @for (column of columns(); track column.id) {
+        <section class="order-lane" [class.delivered-lane]="column.isDelivered" [attr.aria-labelledby]="'lane-' + column.id">
+          <header class="lane-header">
+            <h2 [id]="'lane-' + column.id">{{ column.title }}</h2>
+            <span class="lane-count" [attr.aria-label]="column.orders.length + ' pedidos'">{{ column.orders.length }}</span>
+          </header>
+
+          <div
+            class="lane-content"
+            [class.lane-content-empty]="column.orders.length === 0"
+            cdkDropList
+            [cdkDropListData]="column.id"
+            [attr.aria-label]="'Pedidos: ' + column.title"
+            (cdkDropListDropped)="onDrop($event)"
+          >
+            @for (order of column.orders; track order.id) {
+              <article
+                class="order-card"
+                cdkDrag
+                [cdkDragData]="order.id"
+                tabindex="0"
+                [attr.aria-label]="'Pedido de ejemplo número ' + order.id"
+              >
+                <div class="order-card-top">
+                  <strong>#{{ order.id }}</strong>
+                  <time>{{ order.receivedAt }}</time>
+                  <span class="drag-handle" cdkDragHandle aria-hidden="true">⠿</span>
+                </div>
+                <span class="sample-tag">EJEMPLO</span>
+                <h3>{{ order.customer }}</h3>
+                <ul class="order-items">
+                  @for (item of order.items; track item) {
+                    <li>{{ item }}</li>
+                  }
+                </ul>
+                <div class="order-address"><span aria-hidden="true">⌖</span>{{ order.address }}</div>
+                @if (courierName(order.courierId); as courier) {
+                  <div class="assigned-courier"><span aria-hidden="true">⇢</span> {{ courier }}</div>
+                }
+                <div class="order-card-bottom">
+                  <strong>{{ formatPrice(order.total) }}</strong>
+                  @if (column.actionLabel) {
+                    <button type="button" [attr.aria-label]="column.actionLabel + ', pedido ' + order.id" (click)="advanceOrder(order.id)">
+                      {{ column.actionLabel }}
+                    </button>
+                  }
+                </div>
+                @if (!column.isDelivered) {
+                  <label class="order-status-label" [for]="'status-' + order.id">Mover pedido</label>
+                  <select class="order-status-select" [id]="'status-' + order.id"
+                    [attr.aria-label]="'Estado del pedido ' + order.id" [value]="order.status"
+                    (change)="changeOrderStatus(order.id, $event)">
+                    @if (order.status === 'received') { <option value="received">Nuevos</option> }
+                    @for (status of statuses(); track status.id) {
+                      @if (status.id !== 'received') { <option [value]="status.id">{{ status.title }}</option> }
+                    }
+                  </select>
+                }
+              </article>
+            } @empty {
+              <p class="lane-empty">Sin pedidos</p>
+            }
+          </div>
+        </section>
+      }
+    </div>
+  </div>
+</section>
+
+<dialog #courierAssignmentDialog class="assignment-dialog" aria-labelledby="assignment-title" (cancel)="handleDialogCancel()">
+  @if (pendingOrder(); as order) {
+    <form method="dialog" (submit)="$event.preventDefault(); confirmCourierAssignment()">
+      <p class="dialog-eyebrow">ASIGNACIÓN DE DOMICILIO</p>
+      <h2 id="assignment-title">Asignar domiciliario</h2>
+      <p class="dialog-description">Selecciona quién llevará el pedido <strong>#{{ order.id }}</strong> de {{ order.customer }}.</p>
+
+      @if (couriers().length > 0) {
+        <label class="courier-select-label" for="assignment-courier">Domiciliario activo</label>
+        <select id="assignment-courier" [value]="selectedCourierId()" (change)="selectCourier($event)">
+          @for (courier of couriers(); track courier.id) {
+            <option [value]="courier.id">{{ courier.name }} · {{ courier.transport }} · {{ courier.zone }}</option>
+          }
+        </select>
+      } @else {
+        <p class="no-couriers" role="alert">No hay domiciliarios activos. Configura al menos uno antes de aceptar este pedido.</p>
+        <a class="configure-couriers" routerLink="/admin/couriers" (click)="cancelCourierAssignment()">Configurar domiciliarios</a>
+      }
+
+      <div class="dialog-actions">
+        <button class="cancel-button" type="button" (click)="cancelCourierAssignment()">Cancelar</button>
+        <button class="confirm-button" type="submit" [disabled]="couriers().length === 0 || !selectedCourierId()">Aceptar pedido</button>
+      </div>
+    </form>
+  }
+</dialog>

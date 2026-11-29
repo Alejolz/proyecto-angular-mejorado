@@ -1,0 +1,95 @@
+<section class="page-heading" aria-labelledby="reports-title">
+  <div>
+    <p class="page-eyebrow">ANÁLISIS / RESTAURANTE</p>
+    <h1 id="reports-title">Reportes</h1>
+    <p class="page-description">Revisa ventas, pedidos y productos del periodo seleccionado.</p>
+  </div>
+  <span class="report-demo-status"><span aria-hidden="true"></span> Datos de demostración</span>
+</section>
+
+<div class="report-toolbar">
+  <div class="range-presets" role="group" aria-label="Rangos rápidos">
+    <button type="button" [class.preset-active]="selectedPreset() === 'today'" [attr.aria-pressed]="selectedPreset() === 'today'" (click)="setRange(1)">Hoy</button>
+    <button type="button" [class.preset-active]="selectedPreset() === 'week'" [attr.aria-pressed]="selectedPreset() === 'week'" (click)="setRange(7)">7 días</button>
+    <button type="button" [class.preset-active]="selectedPreset() === 'month'" [attr.aria-pressed]="selectedPreset() === 'month'" (click)="setRange(30)">30 días</button>
+  </div>
+  <div class="date-range">
+    <label for="report-start-date">Desde</label>
+    <input id="report-start-date" type="date" [max]="endDate()" [value]="startDate()" (change)="onStartDateChange($event)" />
+    <span aria-hidden="true">—</span>
+    <label for="report-end-date">Hasta</label>
+    <input id="report-end-date" type="date" [min]="startDate()" [max]="today" [value]="endDate()" (change)="onEndDateChange($event)" />
+  </div>
+</div>
+@if (rangeError()) { <p class="range-error" role="alert">{{ rangeError() }}</p> }
+
+<div class="demo-notice" role="note">
+  <span aria-hidden="true">i</span>
+  <p><strong>Reporte de muestra.</strong> Las cifras son ilustrativas; todavía no se calculan a partir de pedidos guardados.</p>
+</div>
+
+<section class="metric-grid" aria-label="Resumen del periodo">
+  <article class="metric"><span>Ventas brutas</span><strong>{{ formatCurrency(salesTotal()) }}</strong><small>Pedidos del periodo</small></article>
+  <article class="metric"><span>Pedidos</span><strong>{{ orderCount() }}</strong><small>{{ deliveredCount() }} entregados</small></article>
+  <article class="metric"><span>Ticket promedio</span><strong>{{ formatCurrency(averageTicket()) }}</strong><small>Venta promedio por pedido</small></article>
+  <article class="metric"><span>Entregas completadas</span><strong>{{ deliveredCount() }}</strong><small>Pedidos marcados entregados</small></article>
+</section>
+
+<div class="report-grid">
+  <section class="report-panel sales-panel" aria-labelledby="sales-title">
+    <div class="panel-heading"><div><p class="section-eyebrow">TENDENCIA</p><h2 id="sales-title">Ventas por día</h2></div><span>{{ dailySales().length }} días</span></div>
+    @if (salesTotal() === 0) {
+      <p class="empty-report">No hay ventas en este periodo.</p>
+    } @else {
+      <div class="sales-chart" role="img" [attr.aria-label]="'Ventas por día para ' + orderCount() + ' pedidos'">
+        @for (point of dailySales(); track point.date) {
+          <div class="chart-day" [attr.title]="point.label + ': ' + formatCurrency(point.sales)">
+            <div class="bar-area"><span class="sales-bar" [class.bar-empty]="point.sales === 0" [style.height.%]="point.height"></span></div>
+            <span class="chart-label">{{ point.label }}</span>
+          </div>
+        }
+      </div>
+      <details class="sales-data">
+        <summary>Consultar cifras por día</summary>
+        <ul>
+          @for (point of dailySales(); track point.date) { <li>{{ point.label }}: {{ formatCurrency(point.sales) }}</li> }
+        </ul>
+      </details>
+    }
+  </section>
+
+  <section class="report-panel products-panel" aria-labelledby="products-title">
+    <div class="panel-heading"><div><p class="section-eyebrow">CARTA</p><h2 id="products-title">Más vendidos</h2></div></div>
+    @if (bestSellers().length === 0) {
+      <p class="empty-report">Sin productos para mostrar.</p>
+    } @else {
+      <ol class="product-ranking">
+        @for (product of bestSellers(); track product.name) {
+          <li>
+            <div class="product-ranking-head"><strong>{{ product.name }}</strong><span>{{ product.quantity }} uds.</span></div>
+            <div class="ranking-track" aria-hidden="true"><span [style.width.%]="product.share"></span></div>
+            <small>{{ formatCurrency(product.sales) }} estimados</small>
+          </li>
+        }
+      </ol>
+    }
+  </section>
+</div>
+
+<section class="report-panel orders-panel" aria-labelledby="orders-title">
+  <div class="panel-heading"><div><p class="section-eyebrow">ACTIVIDAD</p><h2 id="orders-title">Pedidos del periodo</h2></div><span>{{ filteredOrders().length }} registros</span></div>
+  @if (filteredOrders().length === 0) {
+    <p class="empty-report">No hay pedidos dentro de estas fechas.</p>
+  } @else {
+    <div class="orders-table-wrap">
+      <table>
+        <thead><tr><th scope="col">Pedido</th><th scope="col">Fecha</th><th scope="col">Cliente</th><th scope="col">Estado</th><th scope="col">Total</th></tr></thead>
+        <tbody>
+          @for (order of filteredOrders(); track order.id) {
+            <tr><td>#{{ order.id }}</td><td>{{ order.date }}</td><td>{{ order.customer }}</td><td>{{ order.status }}</td><td>{{ formatCurrency(order.total) }}</td></tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>

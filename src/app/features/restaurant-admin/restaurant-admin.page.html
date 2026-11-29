@@ -1,0 +1,128 @@
+<div class="admin-main">
+  <section class="admin-intro" aria-labelledby="admin-title">
+    <div>
+      <p class="admin-eyebrow">PANEL DEL RESTAURANTE</p>
+      <h1 id="admin-title">Carta y productos</h1>
+      <p>Administra las categorías y platos que verán tus clientes.</p>
+    </div>
+    <span class="draft-status"><span aria-hidden="true"></span> Borrador de demostración</span>
+  </section>
+
+  <aside class="prototype-notice" role="note">
+    <span class="notice-mark" aria-hidden="true">i</span>
+    <p><strong>Modo de demostración.</strong> La sesión y los cambios viven solo en memoria. Aún no hay autenticación real, carga de archivos ni conexión a base de datos.</p>
+  </aside>
+
+  <div class="admin-grid">
+    <section class="editor-section" aria-labelledby="category-heading">
+      <div class="section-title">
+        <div><p class="admin-eyebrow">ESTRUCTURA</p><h2 id="category-heading">Categorías</h2></div>
+        <span class="section-count">{{ categories().length }}</span>
+      </div>
+      <p class="section-description">Agrupa los platos para que sea fácil recorrer la carta.</p>
+
+      <form class="category-form" [formGroup]="categoryForm" (ngSubmit)="addCategory()">
+        <label for="category-name">Nueva categoría</label>
+        <div class="inline-form-control">
+          <input id="category-name" type="text" formControlName="name" placeholder="Ej. Desayunos" maxlength="40" [attr.aria-invalid]="categoryForm.controls.name.touched && categoryForm.controls.name.invalid ? 'true' : null" [attr.aria-describedby]="categoryForm.controls.name.touched && categoryForm.controls.name.invalid ? 'category-name-errors' : null">
+          <button class="secondary-button" type="submit">Agregar</button>
+        </div>
+        @if (categoryForm.controls.name.touched && categoryForm.controls.name.invalid) {
+          <small class="field-error" id="category-name-errors">Escribe un nombre de hasta 40 caracteres.</small>
+        }
+      </form>
+
+      <ul class="category-list" aria-label="Categorías actuales">
+        @for (category of categories(); track category.id) {
+          <li><span class="category-icon" aria-hidden="true">{{ category.icon }}</span><span>{{ category.name }}</span><span class="category-state">Activa</span></li>
+        }
+      </ul>
+    </section>
+
+    <section class="editor-section product-editor" aria-labelledby="product-heading">
+      <div class="section-title">
+        <div><p class="admin-eyebrow">NUEVO CONTENIDO</p><h2 id="product-heading">Agregar un plato</h2></div>
+      </div>
+      <p class="section-description">Completa los datos que aparecerán en la carta.</p>
+
+      <form class="product-form" [formGroup]="productForm" (ngSubmit)="addProduct()">
+        <div class="form-field">
+          <label for="product-name">Nombre del plato</label>
+          <input id="product-name" type="text" formControlName="name" placeholder="Ej. Arepa de choclo" maxlength="80" [attr.aria-invalid]="productForm.controls.name.touched && productForm.controls.name.invalid ? 'true' : null" [attr.aria-describedby]="productForm.controls.name.touched && productForm.controls.name.invalid ? 'product-name-errors' : null">
+          @if (productForm.controls.name.touched && productForm.controls.name.invalid) {
+            <small class="field-error" id="product-name-errors">Escribe un nombre de hasta 80 caracteres con contenido.</small>
+          }
+        </div>
+
+        <div class="form-field">
+          <label for="product-category">Categoría</label>
+          <select id="product-category" formControlName="categoryId" [attr.aria-invalid]="productForm.controls.categoryId.touched && productForm.controls.categoryId.invalid ? 'true' : null" [attr.aria-describedby]="productForm.controls.categoryId.touched && productForm.controls.categoryId.invalid ? 'product-category-errors' : null">
+            @for (category of categories(); track category.id) {
+              <option [value]="category.id">{{ category.name }}</option>
+            }
+          </select>
+          @if (productForm.controls.categoryId.touched && productForm.controls.categoryId.invalid) {
+            <small class="field-error" id="product-category-errors">Selecciona una categoría existente.</small>
+          }
+        </div>
+
+        <div class="form-field">
+          <label for="product-description">Descripción <span>OPCIONAL</span></label>
+          <textarea id="product-description" formControlName="description" rows="3" placeholder="Ingredientes o acompañamientos" maxlength="160" [attr.aria-invalid]="productForm.controls.description.touched && productForm.controls.description.invalid ? 'true' : null" [attr.aria-describedby]="productForm.controls.description.touched && productForm.controls.description.invalid ? 'product-description-errors' : null"></textarea>
+          @if (productForm.controls.description.touched && productForm.controls.description.invalid) {
+            <small class="field-error" id="product-description-errors">La descripción admite hasta 160 caracteres.</small>
+          }
+        </div>
+
+        <div class="form-field">
+          <label for="product-price">Precio</label>
+          <div class="price-input"><span aria-hidden="true">$</span><input id="product-price" type="number" formControlName="price" min="0.01" step="any" [attr.aria-invalid]="productForm.controls.price.touched && productForm.controls.price.invalid ? 'true' : null" [attr.aria-describedby]="productForm.controls.price.touched && productForm.controls.price.invalid ? 'product-price-errors' : null"></div>
+          @if (productForm.controls.price.touched && productForm.controls.price.invalid) {
+            <small class="field-error" id="product-price-errors">Ingresa un precio mayor que cero.</small>
+          }
+        </div>
+
+        <div class="form-field">
+          <label for="product-image">URL de la imagen</label>
+          <input id="product-image" type="url" formControlName="image" placeholder="https://..." [attr.aria-invalid]="productForm.controls.image.touched && productForm.controls.image.invalid ? 'true' : null" [attr.aria-describedby]="productForm.controls.image.touched && productForm.controls.image.invalid ? 'product-image-errors' : null">
+          @if (productForm.controls.image.touched && productForm.controls.image.invalid) {
+            <small class="field-error" id="product-image-errors">Ingresa una URL http:// o https:// válida, sin credenciales ni espacios internos.</small>
+          }
+        </div>
+
+        <button class="primary-button" type="submit">Agregar plato a la carta <span aria-hidden="true">+</span></button>
+      </form>
+    </section>
+  </div>
+
+  <section class="inventory-section" aria-labelledby="inventory-heading">
+    <div class="section-title inventory-title">
+      <div><p class="admin-eyebrow">CARTA ACTUAL</p><h2 id="inventory-heading">Platos</h2></div>
+      <span class="section-count">{{ products().length }}</span>
+    </div>
+
+    @if (products().length === 0) {
+      <p class="empty-inventory">Todavía no hay platos. Agrega el primero con el formulario anterior.</p>
+    } @else {
+      <div class="inventory-list">
+        @for (product of products(); track product.id) {
+          <article class="inventory-row">
+            <div class="inventory-copy">
+              <span class="inventory-category">{{ categoryName(product.categoryId) }}</span>
+              <h3>{{ product.name }}</h3>
+              <p>{{ product.description || 'Sin descripción' }}</p>
+            </div>
+            <strong class="inventory-price">{{ formatPrice(product.price) }}</strong>
+            <span class="availability" [class.availability-paused]="!product.available">{{ product.available ? 'Publicado' : 'Pausado' }}</span>
+            <div class="row-actions">
+              <button class="text-button" type="button" [attr.aria-pressed]="product.available" (click)="toggleAvailability(product.id)">{{ product.available ? 'Pausar' : 'Publicar' }}</button>
+              <button class="remove-button" type="button" [attr.aria-label]="'Eliminar ' + product.name" (click)="removeProduct(product.id)">Eliminar</button>
+            </div>
+          </article>
+        }
+      </div>
+    }
+  </section>
+</div>
+
+

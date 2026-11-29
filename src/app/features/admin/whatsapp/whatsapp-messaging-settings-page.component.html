@@ -1,0 +1,117 @@
+<section class="page-heading" aria-labelledby="messaging-title">
+  <div>
+    <p class="page-eyebrow">CANALES / WHATSAPP</p>
+    <h1 id="messaging-title">Mensajes automáticos</h1>
+    <p class="page-description">Configura los saludos y avisos que recibirá el cliente.</p>
+  </div>
+</section>
+
+<div class="demo-notice" role="note">
+  <span aria-hidden="true">i</span>
+  <p><strong>Configuración de demostración.</strong> Las preferencias se conservan solo durante esta sesión y todavía no envían mensajes.</p>
+</div>
+
+<form class="settings-form" [formRoot]="settingsForm">
+  <section class="settings-section" aria-labelledby="welcome-title">
+    <div class="section-heading">
+      <div>
+        <p class="section-eyebrow">RESPUESTA AUTOMÁTICA</p>
+        <h2 id="welcome-title">Mensaje de bienvenida</h2>
+        <p class="section-description">Se enviará cuando un cliente escriba al número conectado y la conversación permita responder.</p>
+      </div>
+      <label class="switch-control">
+        <input type="checkbox" aria-label="Activar mensaje de bienvenida" [formField]="settingsForm.welcomeEnabled" />
+        <span class="switch-track" aria-hidden="true"></span>
+      </label>
+    </div>
+
+    @if (settingsModel().welcomeEnabled) {
+      <div class="welcome-grid">
+        <div class="form-field">
+          <label for="welcome-message">Texto del mensaje</label>
+          <textarea id="welcome-message" rows="5" [formField]="settingsForm.welcomeMessage" placeholder="Escribe el saludo que recibirá el cliente" [attr.aria-invalid]="settingsForm.welcomeMessage().touched() && settingsForm.welcomeMessage().invalid() ? 'true' : null" [attr.aria-describedby]="settingsForm.welcomeMessage().touched() && settingsForm.welcomeMessage().invalid() ? 'welcome-message-errors' : null"></textarea>
+          <div class="field-footer">
+            @if (settingsForm.welcomeMessage().touched() && settingsForm.welcomeMessage().invalid()) {
+              <ul id="welcome-message-errors" class="field-errors">
+                @for (error of settingsForm.welcomeMessage().errors(); track error.kind) { <li>{{ error.message }}</li> }
+              </ul>
+            } @else {
+              <span>Usa <code>{{ '{' }}restaurantName{{ '}' }}</code> para insertar el nombre del restaurante.</span>
+            }
+            <span>{{ settingsModel().welcomeMessage.length }}/500</span>
+          </div>
+        </div>
+
+        <aside class="message-preview" aria-label="Vista previa del mensaje">
+          <span class="preview-label">VISTA PREVIA</span>
+          <div class="message-bubble">
+            <p>{{ welcomePreview() }}</p>
+            @if (settingsModel().includeMenuLink) {
+              <a [href]="menuUrl()" target="_blank" rel="noopener">{{ menuUrl() }}</a>
+            }
+            <time>Ahora</time>
+          </div>
+        </aside>
+      </div>
+
+      <label class="checkbox-row">
+        <input type="checkbox" [formField]="settingsForm.includeMenuLink" />
+        <span>Incluir enlace directo a la carta digital</span>
+      </label>
+    }
+  </section>
+
+  <section class="settings-section" aria-labelledby="hours-title">
+    <div class="section-heading">
+      <div>
+        <p class="section-eyebrow">HORARIO DE ATENCIÓN</p>
+        <h2 id="hours-title">Respuesta fuera de horario</h2>
+        <p class="section-description">Define cuándo está abierto el restaurante y qué contestar fuera de ese horario.</p>
+      </div>
+      <label class="switch-control">
+        <input type="checkbox" aria-label="Activar respuesta fuera de horario" [formField]="settingsForm.afterHoursEnabled" />
+        <span class="switch-track" aria-hidden="true"></span>
+      </label>
+    </div>
+
+    @if (settingsModel().afterHoursEnabled) {
+      <div class="hours-row">
+        <div class="form-field"><label for="opening-time">Abre</label><input id="opening-time" type="time" [formField]="settingsForm.openingTime"  [attr.aria-invalid]="settingsForm.openingTime().touched() && settingsForm.openingTime().invalid() ? 'true' : null" [attr.aria-describedby]="settingsForm.openingTime().touched() && settingsForm.openingTime().invalid() ? 'opening-time-errors' : null" />
+@if (settingsForm.openingTime().touched() && settingsForm.openingTime().invalid()) { <ul id="opening-time-errors" class="field-errors"> @for (error of settingsForm.openingTime().errors(); track error.kind) { <li>{{ error.message }}</li> } </ul> }</div>
+        <div class="form-field"><label for="closing-time">Cierra</label><input id="closing-time" type="time" [formField]="settingsForm.closingTime"  [attr.aria-invalid]="settingsForm.closingTime().touched() && settingsForm.closingTime().invalid() ? 'true' : null" [attr.aria-describedby]="settingsForm.closingTime().touched() && settingsForm.closingTime().invalid() ? 'closing-time-errors' : null" />
+@if (settingsForm.closingTime().touched() && settingsForm.closingTime().invalid()) { <ul id="closing-time-errors" class="field-errors"> @for (error of settingsForm.closingTime().errors(); track error.kind) { <li>{{ error.message }}</li> } </ul> }</div>
+        <span class="timezone-note">Hora local del restaurante</span>
+      </div>
+      <div class="form-field after-hours-message">
+        <label for="after-hours-message">Respuesta fuera de horario</label>
+        <textarea id="after-hours-message" rows="3" [formField]="settingsForm.afterHoursMessage" [attr.aria-invalid]="settingsForm.afterHoursMessage().touched() && settingsForm.afterHoursMessage().invalid() ? 'true' : null" [attr.aria-describedby]="settingsForm.afterHoursMessage().touched() && settingsForm.afterHoursMessage().invalid() ? 'after-hours-message-errors' : null"></textarea>
+@if (settingsForm.afterHoursMessage().touched() && settingsForm.afterHoursMessage().invalid()) { <ul id="after-hours-message-errors" class="field-errors"> @for (error of settingsForm.afterHoursMessage().errors(); track error.kind) { <li>{{ error.message }}</li> } </ul> }
+        <span class="field-hint">Puedes usar <code>{{ '{' }}restaurantName{{ '}' }}</code> y <code>{{ '{' }}menuUrl{{ '}' }}</code>.</span>
+      </div>
+    }
+  </section>
+
+  <section class="settings-section" aria-labelledby="notifications-title">
+    <div class="section-heading">
+      <div>
+        <p class="section-eyebrow">PEDIDOS</p>
+        <h2 id="notifications-title">Avisos al cliente</h2>
+        <p class="section-description">Elige qué cambios del pedido quieres comunicar por WhatsApp.</p>
+      </div>
+    </div>
+
+    <div class="notification-list">
+      <label class="notification-row"><span><strong>Pedido recibido</strong><small>Confirmación de que el restaurante recibió el pedido.</small></span><input type="checkbox" [formField]="settingsForm.orderReceivedEnabled" /></label>
+      <label class="notification-row"><span><strong>Pedido aceptado</strong><small>Aviso cuando el restaurante comienza a prepararlo.</small></span><input type="checkbox" [formField]="settingsForm.orderAcceptedEnabled" /></label>
+      <label class="notification-row"><span><strong>Domiciliario asignado</strong><small>Comparte que el pedido ya está en camino.</small></span><input type="checkbox" [formField]="settingsForm.courierAssignedEnabled" /></label>
+      <label class="notification-row"><span><strong>Pedido entregado</strong><small>Mensaje cuando el pedido se marque como entregado.</small></span><input type="checkbox" [formField]="settingsForm.orderDeliveredEnabled" /></label>
+    </div>
+    <p class="policy-note">Los mensajes iniciados por el negocio fuera de la ventana de atención de 24 horas requieren una plantilla aprobada por Meta. También debes contar con el consentimiento aplicable del cliente. La automatización de estos avisos aún no está conectada.</p>
+  </section>
+
+  <footer class="form-actions">
+    @if (savedMessage()) { <span class="saved-status" role="status">Preferencias guardadas en esta sesión.</span> }
+    <button class="save-button" type="submit" [disabled]="settingsForm().submitting()" (click)="dismissSavedMessage()">Guardar preferencias</button>
+  </footer>
+</form>
+

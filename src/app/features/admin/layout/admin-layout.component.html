@@ -1,0 +1,76 @@
+<a class="skip-link" href="#admin-content">Saltar al contenido</a>
+@if (isMobile() && mobileNavigationOpen()) {
+  <button class="navigation-scrim" type="button" aria-label="Cerrar navegación" (click)="closeMobileNavigation()"></button>
+}
+
+<div class="admin-frame">
+  @if (!isMobile() || mobileNavigationOpen()) {
+  <aside class="sidebar" [class.sidebar-open]="mobileNavigationOpen()" aria-label="Navegación administrativa"
+    [attr.role]="isMobile() ? 'dialog' : null" [attr.aria-modal]="isMobile() ? 'true' : null"
+    [cdkTrapFocus]="isMobile()" [cdkTrapFocusAutoCapture]="isMobile()">
+    <button class="sidebar-close" type="button" aria-label="Cerrar navegación" cdkFocusInitial (click)="closeMobileNavigation()">×</button>
+    <a class="brand" routerLink="/admin/menu" aria-label="Panel operativo" (click)="closeMobileNavigation()">
+      <span class="brand-mark" aria-hidden="true">R</span>
+      <span class="brand-label"><strong>Panel operativo</strong><small>ADMINISTRACIÓN</small></span>
+    </a>
+
+    <div class="restaurant-context" aria-label="Restaurante activo">
+      <span class="selector-avatar" aria-hidden="true">SV</span>
+      <span><small>RESTAURANTE ACTIVO</small><strong>Sabor Verde</strong></span>
+    </div>
+
+    <nav id="admin-navigation" class="primary-navigation" aria-label="Secciones del panel">
+      @for (group of navigationGroups; track group.label) {
+        <section class="navigation-group" [attr.aria-label]="group.label">
+          <h2>{{ group.label }}</h2>
+          @for (link of group.links; track link.route) {
+            <a
+              class="navigation-link"
+              [routerLink]="link.route"
+              routerLinkActive="navigation-link-active"
+              [routerLinkActiveOptions]="{ exact: true }"
+              ariaCurrentWhenActive="page"
+              (click)="closeMobileNavigation()"
+            >
+              <span class="navigation-symbol" aria-hidden="true">{{ link.symbol }}</span>
+              <span>{{ link.label }}</span>
+            </a>
+          }
+        </section>
+      }
+    </nav>
+
+    <div class="sidebar-bottom">
+      <a class="public-link" routerLink="/r/sabor-verde" target="_blank" rel="noopener" (click)="closeMobileNavigation()">
+        <span aria-hidden="true">↗</span> Abrir carta pública
+      </a>
+      <div class="account-row">
+        <span class="account-avatar" aria-hidden="true">{{ (userEmail() ?? 'A').slice(0, 1).toUpperCase() }}</span>
+        <span class="account-details"><strong>{{ userEmail() }}</strong><small>Administrador demo</small></span>
+        <button class="signout-button" type="button" aria-label="Cerrar sesión" title="Cerrar sesión" (click)="signOut()">⇥</button>
+      </div>
+    </div>
+  </aside>
+  }
+
+  <div class="workspace" [attr.inert]="isMobile() && mobileNavigationOpen() ? '' : null">
+    <header class="workspace-header">
+      <button class="mobile-menu-button" type="button" [attr.aria-expanded]="mobileNavigationOpen()" aria-controls="admin-navigation" aria-label="Abrir navegación" (click)="toggleMobileNavigation()">☰</button>
+      <div class="workspace-heading"><span>Área de trabajo</span><strong>Operación del restaurante</strong></div>
+      <div class="workspace-tools">
+        <span class="demo-chip"><span aria-hidden="true"></span> DEMO</span>
+        <span class="header-divider" aria-hidden="true"></span>
+        <span class="header-user">{{ userEmail() }}</span>
+      </div>
+    </header>
+
+    <div class="demo-banner" role="note">
+      <span aria-hidden="true">i</span>
+      <p>Sesión de demostración. Los cambios no se guardan en una base de datos y el acceso no está conectado a un proveedor de identidad.</p>
+    </div>
+
+    <main id="admin-content" class="workspace-content" tabindex="-1">
+      <router-outlet />
+    </main>
+  </div>
+</div>
