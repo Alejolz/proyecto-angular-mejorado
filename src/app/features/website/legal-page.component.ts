@@ -53,11 +53,11 @@ import { LEGAL_DOCUMENTS } from './legal-content';
       padding: 60px 6vw 90px;
     }
     a {
-      color: #944024;
+      color: #186b87;
       text-underline-offset: 4px;
     }
     a:focus-visible {
-      outline: 3px solid #b74726;
+      outline: 3px solid #4cc7ae;
       outline-offset: 5px;
     }
     .back-link {
@@ -79,14 +79,14 @@ import { LEGAL_DOCUMENTS } from './legal-content';
     p {
       font-size: 14px;
       line-height: 1.9;
-      color: #57634f;
+      color: #557080;
     }
     .introduction {
       font-size: 16px;
     }
     aside {
-      background: #ece9dc;
-      border-left: 3px solid #b74726;
+      background: #e8eef0;
+      border-left: 3px solid #4cc7ae;
       padding: 22px;
       margin: 30px 0 45px;
     }
@@ -105,7 +105,7 @@ import { LEGAL_DOCUMENTS } from './legal-content';
     }
     .reference {
       padding-top: 25px;
-      border-top: 1px solid #d7ddce;
+      border-top: 1px solid #a0eba1;
       font-size: 12px;
     }
     nav {

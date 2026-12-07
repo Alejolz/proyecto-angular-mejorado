@@ -1,11 +1,12 @@
 import { afterNextRender, Component, DestroyRef, ElementRef, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { BrandLogoComponent } from './brand-logo.component';
 
 @Component({
   selector: 'app-home-page',
-  imports: [RouterLink],
+  imports: [RouterLink, BrandLogoComponent],
   templateUrl: './home-page.component.html',
-  styleUrl: './home-page.component.css',
+  styleUrls: ['./home-page.component.css', './home-page.sections.css', './home-page.bridge.css'],
 })
 export class HomePageComponent {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);

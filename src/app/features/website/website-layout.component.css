@@ -1,16 +1,16 @@
 :host {
   display: block;
-  background: #f7f7f2;
-  color: #202821;
-  font-family: 'Work Sans', Arial, sans-serif;
-  --accent: #b74726;
+  background: #f3f6f6;
+  color: #031e2c;
+  font-family: var(--font-body);
+  --accent: #186b87;
 }
 a {
   color: inherit;
   text-decoration: none;
 }
 a:focus-visible {
-  outline: 3px solid #b74726;
+  outline: 3px solid #186b87;
   outline-offset: 5px;
   border-radius: 3px;
 }
@@ -35,61 +35,42 @@ a:focus-visible {
   gap: 24px;
   min-height: 88px;
   padding: 16px max(5vw, calc((100vw - 1280px) / 2));
-  background: rgb(247 247 242 / 94%);
+  background: rgb(243 246 246 / 94%);
   backdrop-filter: blur(18px);
-  border-bottom: 1px solid #20282112;
+  border-bottom: 1px solid #031e2c12;
 }
 .wordmark {
   display: inline-flex;
   align-items: center;
-  font-size: 25px;
-  font-weight: 650;
-  letter-spacing: -1.3px;
-}
-.brand-icon {
-  position: relative;
-  display: inline-grid;
-  place-items: center;
-  width: 33px;
-  height: 33px;
-  border-radius: 10px;
-  background: #253a2e;
-  color: #fff;
-  margin-right: 9px;
-  font-size: 27px;
-}
-.brand-icon span {
-  position: absolute;
-  right: 4px;
-  top: -6px;
-  color: #dbedb8;
-  font-size: 19px;
-}
-.brand-period {
-  color: var(--accent);
+  font-size: 30px;
 }
 nav {
   display: flex;
-  gap: 30px;
-  font-size: 13px;
+  gap: 40px;
+  font-size: 15px;
+  font-weight: 500;
 }
 nav a:hover,
 .footer-top a:hover {
   color: var(--accent);
 }
 .login-link {
-  padding: 12px 18px;
-  border: 1px solid #c8cec4;
-  border-radius: 30px;
-  font-size: 13px;
+  padding: 12px 24px;
+  border: 1.5px solid #031e2c;
+  border-radius: 980px;
+  font-size: 15px;
+  transition:
+    background 0.2s,
+    color 0.2s;
   font-weight: 600;
   white-space: nowrap;
 }
 .login-link span {
-  margin-left: 15px;
+  margin-left: 10px;
 }
 .login-link:hover {
-  background: #e7ebdf;
+  background: #031e2c;
+  color: #ffffff;
 }
 main:focus {
   outline: none;
@@ -117,13 +98,13 @@ main:focus {
   line-height: 1.5;
 }
 .footer-brand p {
-  color: #5b665d;
+  color: #557080;
   font-size: 14px;
   line-height: 1.7;
 }
 .footer-brand small,
 .social-note {
-  color: #687166;
+  color: #557080;
   font-size: 11px;
   line-height: 1.6;
 }
@@ -140,16 +121,16 @@ main:focus {
   padding: 9px 0;
 }
 .social-list span {
-  color: #687166;
+  color: #557080;
   font-size: 10px;
 }
 .footer-bottom {
-  border-top: 1px solid #dce0d6;
+  border-top: 1px solid #e9f8ea;
   padding-top: 24px;
   display: flex;
   justify-content: space-between;
   gap: 20px;
-  color: #687166;
+  color: #557080;
   font-size: 11px;
   line-height: 1.6;
 }
