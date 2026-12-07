@@ -1,16 +1,234 @@
+<!-- 1. HERO -->
 <section class="hero" aria-labelledby="hero-heading">
-  <p class="eyebrow"><span class="status-dot"></span> TECNOLOGÍA CON SABOR A SIMPLE</p>
-  <h1 id="hero-heading">Tu restaurante.<br />Más conectado.<br /><span>Más tuyo.</span></h1>
-  <p class="hero-description">
-    De la primera mirada a tu carta al último pedido del día.<br class="desktop-break" />
-    Una experiencia pensada para ti y para quienes vuelven por tu sabor.
-  </p>
-  <div class="actions">
-    <a class="button primary" routerLink="/r/sabor-verde"
-      >Explorar una carta <span aria-hidden="true">↗</span></a
-    ><a class="text-link" href="#funcionalidades"
-      >Conoce la plataforma <span aria-hidden="true">↓</span></a
-    >
+  <div class="hero-top">
+    <p class="eyebrow"><span class="status-dot"></span> MENOS MENSAJES, MÁS PEDIDOS</p>
+    <h1 id="hero-heading">
+      <span class="h1-strong">Tu negocio vende.</span>
+      <span class="h1-soft">WhatsApp hace el resto.</span>
+    </h1>
+  </div>
+  <div class="hero-panel">
+    <svg class="hero-squiggle" viewBox="0 0 1200 420" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M-40 330C90 120 230 60 300 170S330 420 470 330 640 60 780 150 930 400 1080 260 1180 120 1260 170" />
+    </svg>
+    <div class="hero-panel-copy">
+      <p class="hero-description">
+        Más pedidos directos, menos conversaciones para gestionar. Más tiempo para tu negocio.
+        <strong>Tú pones el sabor. Nosotros hacemos que la venta suceda.</strong>
+      </p>
+      <div class="actions">
+        <a class="button primary" routerLink="/r/sabor-verde"
+          >Automatizar mis pedidos <span aria-hidden="true">↗</span></a
+        ><a class="text-link" href="#funcionalidades"
+          >Conoce la plataforma <span aria-hidden="true">↓</span></a
+        >
+      </div>
+    </div>
+    <div class="hero-channels">
+      <p>Tus clientes piden desde el celular,<br />sin descargar nada.</p>
+      <span class="channel-icon" title="Pedidos por WhatsApp" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.6 8.6 0 0 1-3.8-.9L3 20l1.1-4.6A8.4 8.4 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5z" /><path d="M8.5 9.5c.5 2.5 3.5 5.5 6 6" /></svg>
+      </span>
+      <span class="channel-icon" title="Carta digital" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 21V3c-2.5 1.5-4 4-4 8h4" /></svg>
+      </span>
+    </div>
+  </div>
+  <div
+    class="hero-phone"
+    role="img"
+    aria-label="Ilustración: el celular del restaurante muestra un pedido nuevo que llegó por WhatsApp"
+  >
+    <div class="hp-screen" aria-hidden="true">
+      <div class="hp-header">
+        <svg class="hp-wave" viewBox="0 0 300 110" preserveAspectRatio="none">
+          <path d="M-10 70C50 20 100 100 160 55S250 15 310 60" />
+        </svg>
+        <div class="hp-status"><span>9:41</span><i class="hp-island"></i><span>●●●</span></div>
+        <strong>Mis pedidos</strong>
+        <div class="hp-tabs"><span class="on">NUEVOS</span><span>EN COCINA</span><span>LISTOS</span></div>
+      </div>
+      <div class="hp-tip">
+        <small>Llegó por WhatsApp</small>
+        <strong>Pedido #1025 · Laura M.</strong>
+        <p>1 × Bowl de la casa · 1 × Limonada natural</p>
+      </div>
+      <div class="hp-card">
+        <div class="hp-card-head"><strong>Bowl de la casa</strong><span class="hp-chev">⌃</span></div>
+        <div class="hp-people"><i>LM</i><i>AR</i><i>CG</i><i>+9</i><small>lo pidieron hoy</small></div>
+        <p class="hp-loc">
+          <svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.5" /></svg>
+          Calle 45 # 12-30 · dirección de ejemplo
+        </p>
+        <div class="hp-row"><span>Hoy · 12:41</span><span class="hp-btn">Confirmar</span></div>
+        <div class="hp-dish">
+          <svg viewBox="0 0 120 120">
+            <circle cx="60" cy="60" r="56" fill="#ffffff" />
+            <path d="M20 62h80a40 40 0 0 1-80 0z" fill="#031e2c" />
+            <ellipse cx="60" cy="62" rx="40" ry="9" fill="#186b87" />
+            <circle cx="46" cy="56" r="9" fill="#4cc7ae" />
+            <circle cx="64" cy="54" r="7" fill="#ffffff" />
+            <circle cx="78" cy="58" r="6" fill="#a0eba1" />
+            <path d="M56 40c5-11 17-14 24-11-2 9-11 15-24 11z" fill="#4cc7ae" />
+            <path d="M44 22c4 5 0 9-3 12M58 16c4 5 0 9-3 12" stroke="#031e2c" stroke-width="3" fill="none" stroke-linecap="round" />
+          </svg>
+          <div><strong>Listo en 25 min</strong><small>2 productos · $32.000</small></div>
+        </div>
+      </div>
+      <div class="hp-nav"><span>Inicio</span><span class="on">Pedidos</span><span>Carta</span><span>Perfil</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. DESCRIPCIÓN DEL PROBLEMA -->
+<section id="problema" class="problem-section section-space" aria-labelledby="problem-heading">
+  <div class="problem-copy" data-reveal>
+    <p class="eyebrow">EL PROBLEMA</p>
+    <h2 id="problem-heading">Atender cada pedido a mano<br /><span>se come tu día.</span></h2>
+    <p class="problem-lead">
+      No es que tu equipo no trabaje lo suficiente. Es que atender cada pedido manualmente consume
+      tiempo que podrías dedicar a preparar, entregar y hacer crecer tu negocio.
+    </p>
+    <ul class="problem-list">
+      <li>
+        <span class="icon-tile" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.6 8.6 0 0 1-3.8-.9L3 20l1.1-4.6A8.4 8.4 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5z" /></svg>
+        </span>
+        <div>
+          <strong>Demasiados mensajes, poco tiempo</strong>
+          <p>Preguntas repetidas que mantienen a tu equipo pegado al celular.</p>
+        </div>
+      </li>
+      <li>
+        <span class="icon-tile" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
+        </span>
+        <div>
+          <strong>Clientes que esperan demasiado</strong>
+          <p>Una respuesta tardía puede hacer que alguien termine comprando en otro lugar.</p>
+        </div>
+      </li>
+      <li>
+        <span class="icon-tile" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2" /><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h4" /></svg>
+        </span>
+        <div>
+          <strong>Pedidos difíciles de controlar</strong>
+          <p>
+            Información repartida entre conversaciones, errores al tomar órdenes y seguimiento
+            complicado.
+          </p>
+        </div>
+      </li>
+    </ul>
+  </div>
+  <div
+    class="inbox-mock"
+    role="img"
+    aria-label="Ilustración: una bandeja de mensajes llena de preguntas de clientes sin responder"
+    data-reveal
+  >
+    <div class="inbox-head"><strong>Mensajes</strong><span class="inbox-count">47 sin leer</span></div>
+    <ul class="inbox-list" aria-hidden="true">
+      <li>
+        <span class="inbox-avatar">LM</span>
+        <div><strong>Laura M.</strong><p>¿Tienen domicilio hoy?</p></div>
+        <span class="inbox-meta">12:41<b class="inbox-badge">2</b></span>
+      </li>
+      <li>
+        <span class="inbox-avatar">AR</span>
+        <div><strong>Andrés R.</strong><p>¿Cuánto vale el combo familiar?</p></div>
+        <span class="inbox-meta">12:40<b class="inbox-badge">3</b></span>
+      </li>
+      <li>
+        <span class="inbox-avatar">CG</span>
+        <div><strong>Camila G.</strong><p>¿Ya salió mi pedido?</p></div>
+        <span class="inbox-meta">12:38<b class="inbox-badge">5</b></span>
+      </li>
+      <li>
+        <span class="inbox-avatar">JP</span>
+        <div><strong>Jorge P.</strong><p>Quiero 2 bowls y una limonada, pero…</p></div>
+        <span class="inbox-meta">12:35<b class="inbox-badge">1</b></span>
+      </li>
+      <li>
+        <span class="inbox-avatar">SV</span>
+        <div><strong>Sofía V.</strong><p>¿Aceptan transferencia?</p></div>
+        <span class="inbox-meta">12:31<b class="inbox-badge">1</b></span>
+      </li>
+    </ul>
+    <span class="inbox-alert" aria-hidden="true"><i></i>+12 mensajes nuevos</span>
+  </div>
+</section>
+
+<!-- 3. DOLORES DEL CLIENTE -->
+<section id="dolores" class="pains-section section-space" aria-labelledby="pains-heading">
+  <div class="section-heading" data-reveal>
+    <p class="eyebrow">LO QUE VIVES CADA DÍA</p>
+    <h2 id="pains-heading">
+      ¿Cuántos pedidos se complican<br /><span>mientras intentas responderlos todos?</span>
+    </h2>
+    <p>
+      Cuando todo depende de atender cada conversación manualmente, los pequeños retrasos pueden
+      convertirse en problemas que afectan la experiencia del cliente y la operación de tu negocio.
+    </p>
+  </div>
+  <ol class="pain-grid" data-reveal>
+    <li>
+      <span class="pain-num" aria-hidden="true">01</span>
+      <span class="icon-tile" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M14 9a2 2 0 0 1-2 2H6l-3 3V4a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2z" /><path d="M18 9h1a2 2 0 0 1 2 2v10l-3-3h-6a2 2 0 0 1-2-2v-1" /></svg>
+      </span>
+      <h3>El celular nunca descansa</h3>
+      <p>
+        Responder preguntas, enviar precios y confirmar productos se convierte en una tarea
+        interminable.
+      </p>
+    </li>
+    <li>
+      <span class="pain-num" aria-hidden="true">02</span>
+      <span class="icon-tile" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.5" /><circle cx="17" cy="20" r="1.5" /><path d="M3 4h2l2.4 11h10.2L20 8H6.2" /></svg>
+      </span>
+      <h3>Un pedido puede quedarse en el olvido</h3>
+      <p>
+        Entre tantos mensajes, resulta más difícil comprobar qué pidió cada cliente y en qué estado
+        está su orden.
+      </p>
+    </li>
+    <li>
+      <span class="pain-num" aria-hidden="true">03</span>
+      <span class="icon-tile" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8" /><path d="M12 9v4l2 2M9 2h6" /></svg>
+      </span>
+      <h3>La espera afecta la experiencia</h3>
+      <p>
+        El cliente quiere saber qué puede pedir, cuánto cuesta y si su pedido fue recibido. No
+        quiere quedarse esperando una respuesta indefinidamente.
+      </p>
+    </li>
+    <li>
+      <span class="pain-num" aria-hidden="true">04</span>
+      <span class="icon-tile" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M3 20h18M6 16v-4M11 16V8M16 16v-6M20 16V5" /></svg>
+      </span>
+      <h3>Vendes, pero no siempre tienes toda la información a mano</h3>
+      <p>
+        Sin un seguimiento organizado, puede ser más difícil entender cuánto vendes por este canal y
+        cuáles son tus productos más solicitados.
+      </p>
+    </li>
+  </ol>
+</section>
+
+<!-- 4. BENEFICIOS Y ALIVIO -->
+<section id="beneficios" class="benefits-section" aria-labelledby="benefits-heading">
+  <div class="section-heading" data-reveal>
+    <p class="eyebrow">BENEFICIOS Y ALIVIO</p>
+    <h2 id="benefits-heading">
+      Imagina atender tus pedidos con más orden,<br /><span
+        >sin responder cada pregunta desde cero.</span
+      >
+    </h2>
   </div>
   <div
     class="product-stage"
@@ -19,11 +237,11 @@
     <div class="stage-orbit orbit-one"></div>
     <div class="stage-caption">
       <span class="tiny-cross">✳</span>
-      <p>Menos vueltas.<br />Más tiempo para<br /><strong>lo que te mueve.</strong></p>
+      <p>Menos pedidos perdidos.<br /><strong>Más control de tu negocio.</strong></p>
     </div>
     <div class="dashboard-preview">
       <div class="mock-topbar">
-        <span class="mock-brand">p.</span><span>Tu espacio de trabajo</span
+        <span class="mock-brand"><app-brand-logo /></span><span>Tu espacio de trabajo</span
         ><span class="demo-label">VISTA DE EJEMPLO</span>
       </div>
       <div class="mock-body">
@@ -103,65 +321,155 @@
     </div>
     <div class="floating-note">
       <span>✓</span>
-      <div>Una experiencia conectada<small>De tu carta a la conversación.</small></div>
+      <div>Tus pedidos, bajo control.<small>Tu espacio de trabajo.</small></div>
     </div>
   </div>
   <p class="demo-caption">
-    Vistas ilustrativas del producto. Cada restaurante conserva su propia identidad.
+    Vistas ilustrativas del producto. Cada restaurante conserva su propia identidad; Simple Sabor es
+    un restaurante de ejemplo.
   </p>
+  <ul class="gains" data-reveal>
+    <li>
+      <span class="gain-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M17 3l4 4-4 4M3 11V9a2 2 0 0 1 2-2h16M7 21l-4-4 4-4M21 13v2a2 2 0 0 1-2 2H3" /></svg>
+      </span>
+      <strong><small>Menos</small>tareas repetitivas</strong>
+    </li>
+    <li>
+      <span class="gain-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.200 1 2.100h5c0-.9.4-1.600 1-2.100A6 6 0 0 0 12 3z" /></svg>
+      </span>
+      <strong><small>Más</small>claridad para decidir</strong>
+    </li>
+    <li>
+      <span class="gain-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3.500 2" /></svg>
+      </span>
+      <strong><small>Más</small>tiempo para concentrarte en tu negocio</strong>
+    </li>
+  </ul>
 </section>
-<section class="intro-strip" data-reveal>
-  <p>PARA QUIENES HACEN QUE TODO SEPA MEJOR</p>
-  <div>
-    <span>Restaurantes</span><span class="separator">✳</span><span>Cafeterías</span
-    ><span class="separator">✳</span><span>Cocinas de barrio</span><span class="separator">✳</span
-    ><span>Tu próximo proyecto</span>
-  </div>
+
+<section class="audience" aria-labelledby="audience-heading" data-reveal>
+  <p id="audience-heading">Para quienes hacen que cada pedido abra la puerta a algo más</p>
+  <ul>
+    <li>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 21V3c-2.500 1.500-4 4-4 8h4" /></svg>
+      Restaurantes
+    </li>
+    <li>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h13v5a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6zM17 10h1.500a2.500 2.500 0 0 1 0 5H17M8 3v3M12 3v3" /></svg>
+      Cafeterías
+    </li>
+    <li>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l2-6h14l2 6M3 10a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0M5 13v8h14v-8M10 21v-5h4v5" /></svg>
+      Cocinas de barrio
+    </li>
+    <li>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.200 6.300L21 12l-6.800 2.700L12 21l-2.200-6.300L3 12l6.800-2.700z" /></svg>
+      Tu próximo proyecto
+    </li>
+  </ul>
 </section>
+
+<!-- 5. RESUMEN DE ESTRATEGIA + 6. CÓMO FUNCIONA -->
 <section id="funcionalidades" class="features-section section-space">
-  <div class="section-heading" data-reveal>
-    <p class="eyebrow">UNA PLATAFORMA. TODO UN RECORRIDO.</p>
-    <h2>Lo que necesitas.<br /><span>Justo donde lo necesitas.</span></h2>
-    <p>
-      Tu negocio tiene muchas piezas. Nuestra propuesta es acercarlas<br class="desktop-break" />
-      para que puedas dedicarte a lo que mejor haces.
-    </p>
+  <div class="hub" data-reveal>
+    <p class="eyebrow">UNA PLATAFORMA. TODO TU RESTAURANTE.</p>
+    <h2>Todo lo que necesitas para hacer crecer tu negocio, <span>conectado en un solo lugar.</span></h2>
+    <p class="hub-lead">Tú te encargas de tu negocio. Nosotros te ayudamos a organizar tus pedidos.</p>
+    <p class="hub-label">CÓMO FUNCIONA</p>
+    <ol class="hub-flow">
+      <li>
+        <span aria-hidden="true">
+          <svg viewBox="0 0 24 24"><rect x="6" y="2.500" width="12" height="19" rx="3" /><path d="M9.500 8h5M9.500 12h5M10.500 18h3" /></svg>
+        </span>
+        <strong>Carta digital</strong>
+        <small>Tu cliente elige</small>
+      </li>
+      <li>
+        <span aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M21 11.500a8.400 8.400 0 0 1-9 8.400 8.600 8.600 0 0 1-3.800-.900L3 20l1.100-4.600A8.400 8.400 0 0 1 12 3a8.400 8.400 0 0 1 9 8.500z" /><path d="M8 11.500h.01M12 11.500h.01M16 11.500h.01" /></svg>
+        </span>
+        <strong>WhatsApp</strong>
+        <small>Llega el pedido</small>
+      </li>
+      <li>
+        <span aria-hidden="true">
+          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2" /><path d="M8 21h8M12 17v4M7 13v-2M12 13V8M17 13v-4" /></svg>
+        </span>
+        <strong>Tu panel</strong>
+        <small>Tú lo gestionas</small>
+      </li>
+    </ol>
   </div>
+
   <article class="feature-card menu-feature" data-reveal>
     <div class="feature-copy">
-      <span class="step">01 / TU CARTA</span>
-      <h3>Tu esencia,<br />en cada pantalla.</h3>
+      <span class="step">01 / EL PRIMER MENSAJE</span>
+      <p class="feature-quote">“Hola, ¿qué se te antoja hoy?”</p>
+      <h3>Convierte el antojo<br />en una orden.</h3>
       <p>
-        Una carta digital con tus platos, tus precios y tu personalidad. Fácil de explorar desde el
-        celular y lista para compartir con un enlace.
+        Tu cliente escribe por WhatsApp, despierta su apetito y recibe la guía exacta para elegir y
+        pedir desde tu carta digital.
       </p>
       <a class="text-link" routerLink="/r/sabor-verde"
-        >Recorre el restaurante de ejemplo <span aria-hidden="true">↗</span></a
+        >Descubre tu próximo menú digital <span aria-hidden="true">↗</span></a
       >
     </div>
-    <div class="menu-art" aria-label="Ejemplo visual de categorías de una carta">
-      <span class="art-label">UN MENÚ CON TU IDENTIDAD</span>
-      <div class="dish-card">
-        <span class="dish-illustration" aria-hidden="true">✳</span
-        ><small>EL FAVORITO DE SIEMPRE</small><strong>Hecho en casa.<br />Elegido por ti.</strong
-        ><span class="dish-price">Tu próximo favorito <b>+</b></span>
+    <div
+      class="menu-art wa-art"
+      role="img"
+      aria-label="Ejemplo ilustrativo: el restaurante responde por WhatsApp con el enlace a su carta digital"
+    >
+      <div class="wa-phone" aria-hidden="true">
+        <div class="wa-header">
+          <span class="restaurant-monogram">SS</span>
+          <div><strong>Simple Sabor</strong><small>en línea</small></div>
+        </div>
+        <div class="wa-thread">
+          <div class="wa-msg out">Hola, ¿qué tienen hoy?<span class="wa-time">12:29 ✓✓</span></div>
+          <div class="wa-msg in">
+            ¡Hola! ¿Qué se te antoja hoy? Aquí tienes nuestra carta:
+            <div class="wa-link">
+              <span class="wa-link-thumb">✳</span>
+              <div>
+                <strong>Simple Sabor · Carta digital</strong>
+                <small>Platos, bebidas y precios del día</small>
+                <em>carta.ejemplo/simple-sabor</em>
+              </div>
+            </div>
+            <span class="wa-time">12:30</span>
+          </div>
+          <div class="wa-msg out">¡Se ve rico! Ya la abro.<span class="wa-time">12:31 ✓✓</span></div>
+        </div>
+        <div class="wa-cta">Abrir la carta ↗</div>
       </div>
-      <div class="category-float">Todo el menú <span>Platos</span> Bebidas</div>
     </div>
   </article>
+
   <article class="feature-card whatsapp-feature" data-reveal>
-    <div class="chat-art" aria-label="Ejemplo ilustrativo de un pedido por WhatsApp">
-      <span class="chat-heading">UNA CONVERSACIÓN QUE CONTINÚA</span>
-      <div class="chat-bubble incoming">¡Hola! ¿Qué se te antoja hoy? <span>12:30</span></div>
+    <div
+      class="chat-art"
+      role="img"
+      aria-label="Ejemplo ilustrativo: el resumen del pedido llega a WhatsApp con una dirección ficticia"
+    >
+      <span class="chat-heading">EL RESUMEN LLEGA A WHATSAPP</span>
       <div class="chat-bubble outgoing">
-        Hola, quiero hacer un pedido.
+        Hola, quiero hacer este pedido:
         <div class="chat-order">
-          <strong>Mi almuerzo de hoy</strong><span>1 × Bowl de la casa</span
-          ><span>1 × Limonada natural</span>
+          <strong>Pedido · Simple Sabor</strong>
+          <span>1 × Bowl de la casa <b>$24.000</b></span>
+          <span>1 × Limonada natural <b>$8.000</b></span>
+          <span class="order-total">Total <b>$32.000</b></span>
+          <span class="order-address">Entrega: Calle 45 # 12-30, Barrio Ejemplo</span>
         </div>
-        <small>Listo para revisar contigo ✓✓</small>
+        <small>Enviado desde la carta digital ✓✓</small>
       </div>
-      <div class="chat-footnote"><span>↗</span> Tu carta abre la conversación.</div>
+      <div class="chat-bubble incoming">
+        ¡Recibido! Confirmamos tu pedido en un momento. <span>12:34</span>
+      </div>
+      <div class="chat-footnote"><span>↗</span> Dirección ficticia, solo de ejemplo.</div>
     </div>
     <div class="feature-copy">
       <span class="step">02 / LA CONVERSACIÓN</span>
@@ -173,75 +481,127 @@
       <span class="feature-note">El envío del mensaje lo completa el cliente en WhatsApp.</span>
     </div>
   </article>
+
   <article class="feature-card operation-feature" data-reveal>
     <div class="feature-copy">
       <span class="step">03 / TU OPERACIÓN</span>
-      <h3>Una vista clara.<br />Un día más simple.</h3>
+      <h3>Más control.<br />Menos caos.</h3>
       <p>
-        Explora un panel diseñado para organizar pedidos, asignar domiciliarios y consultar
-        reportes. Un espacio que acompaña el ritmo de tu restaurante.
+        Un panel pensado para gestionar pedidos, asignar domiciliarios y consultar reportes. Todo lo
+        que necesitas para seguir el ritmo de tu restaurante.
       </p>
-      <a class="text-link" routerLink="/admin/login"
-        >Explorar el panel demo <span aria-hidden="true">↗</span></a
+      <a class="button primary" routerLink="/admin/login"
+        >Quiero ver el sistema en acción <span aria-hidden="true">↗</span></a
       ><span class="feature-note">Actualmente disponible con datos de demostración.</span>
     </div>
-    <div class="operation-art">
-      <div class="operation-card">
-        <div class="operation-title"><span>El recorrido de un pedido</span><span>↗</span></div>
-        <div class="timeline-step">
-          <span>✓</span>
-          <div><strong>Recibido</strong><small>El comienzo de algo rico</small></div>
+    <div
+      class="operation-art"
+      role="img"
+      aria-label="Ejemplo ilustrativo: pedido confirmado con número de orden sobre el panel del restaurante"
+    >
+      <div class="ops-stack" aria-hidden="true">
+        <div class="panel-card">
+          <div class="panel-top"><span>Panel del restaurante</span><small>Hoy</small></div>
+          <div class="panel-metrics">
+            <div><small>Pedidos</small><strong>24</strong></div>
+            <div><small>En cocina</small><strong>06</strong></div>
+            <div><small>En camino</small><strong>03</strong></div>
+          </div>
+          <ul class="panel-rows">
+            <li class="highlight"><b>#1025 · Bowl de la casa</b><span class="tag ok">Confirmado</span></li>
+            <li><b>#1024 · Almuerzo para compartir</b><span class="tag go">En camino</span></li>
+            <li><b>#1023 · Limonada natural</b><span class="tag done">Entregado</span></li>
+          </ul>
         </div>
-        <div class="timeline-step">
-          <span>✓</span>
-          <div><strong>En preparación</strong><small>Tu cocina se pone en marcha</small></div>
-        </div>
-        <div class="timeline-step active">
-          <span>↗</span>
-          <div><strong>En camino</strong><small>Cada vez más cerca</small></div>
-        </div>
-        <div class="timeline-step last">
-          <span>○</span>
-          <div><strong>Entregado</strong><small>Una nueva razón para volver</small></div>
+        <div class="confirm-card">
+          <span class="confirm-check">✓</span>
+          <div><strong>Pedido #1025 confirmado</strong><small>Llega en 30–40 min</small></div>
+          <div class="confirm-meta"><span>Domiciliario asignado</span><b>Carlos R.</b></div>
         </div>
       </div>
     </div>
   </article>
 </section>
+
+<!-- 7. CIERRE Y CTA -->
 <section id="nosotros" class="about-section section-space" data-reveal>
   <div>
     <p class="eyebrow">EL PORQUÉ DETRÁS DE LA PLATAFORMA</p>
-    <h2>Creemos en los negocios<br />que tienen <em>algo propio.</em></h2>
+    <h2>Tu restaurante merece crecer.<br />No complicarse <em>con cada pedido.</em></h2>
   </div>
   <div class="about-body">
-    <span class="about-symbol" aria-hidden="true">✳</span>
+    <svg class="about-illustration" viewBox="0 0 320 320" aria-hidden="true">
+      <circle cx="160" cy="170" r="130" fill="#e9f8ea" />
+      <path d="M24 214C90 150 130 262 200 202S292 150 312 192" fill="none" stroke="#a0eba1" stroke-width="18" stroke-linecap="round" />
+      <path d="M80 170h160a80 80 0 0 1-160 0z" fill="#031e2c" />
+      <ellipse cx="160" cy="170" rx="80" ry="16" fill="#186b87" />
+      <circle cx="130" cy="160" r="16" fill="#4cc7ae" />
+      <circle cx="166" cy="156" r="13" fill="#ffffff" />
+      <circle cx="196" cy="162" r="11" fill="#a0eba1" />
+      <path d="M150 132c10-22 34-28 48-22-4 18-24 30-48 22z" fill="#4cc7ae" />
+      <path d="M152 131c12-6 26-12 40-17" stroke="#031e2c" stroke-width="2" fill="none" stroke-linecap="round" />
+      <path d="M118 98c9 10 0 18-6 24M146 82c9 10 0 18-6 24" stroke="#031e2c" stroke-width="4" fill="none" stroke-linecap="round" />
+      <g transform="translate(214 56)">
+        <path d="M16 0h52a16 16 0 0 1 16 16v20a16 16 0 0 1-16 16H30l-16 14 3-14A16 16 0 0 1 0 36V16A16 16 0 0 1 16 0z" fill="#ffffff" stroke="#031e2c" stroke-width="2.5" stroke-linejoin="round" />
+        <circle cx="26" cy="26" r="5" fill="#186b87" />
+        <circle cx="42" cy="26" r="5" fill="#4cc7ae" />
+        <circle cx="58" cy="26" r="5" fill="#a0eba1" />
+      </g>
+      <g transform="translate(40 232)">
+        <circle cx="22" cy="22" r="22" fill="#4cc7ae" />
+        <path d="M12 22l7 7 14-14" stroke="#031e2c" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+    </svg>
     <div>
       <p>
-        Detrás de cada carta hay una historia, una cocina y personas que cuidan los detalles.
-        Queremos que la tecnología también cuide de ellas.
+        Sabemos que detrás de cada pedido hay personas, tiempo y esfuerzo. Por eso estamos
+        construyendo una plataforma que conecta tu menú digital con una forma más organizada de
+        recibir y gestionar pedidos.
       </p>
       <p>
-        Estamos construyendo una plataforma para que los restaurantes conecten su presencia digital
-        con el trabajo de cada día. Con herramientas claras y espacio para que cada negocio sea él
-        mismo.
-      </p>
-      <p class="identity-note">
-        Somos la tecnología que acompaña a los restaurantes. Simple Sabor es un ejemplo de cliente,
-        con su propia marca y su propia cocina.
+        Dedica menos tiempo a organizar conversaciones y más a cuidar lo que hace especial a tu
+        negocio.
       </p>
     </div>
   </div>
+  <a class="cta-banner" routerLink="/admin/login">
+    <svg class="cta-squiggle" viewBox="0 0 1200 420" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M-40 120C120 300 260 360 380 220S560 20 720 160 960 420 1240 260" />
+    </svg>
+    <span class="cta-banner-copy">
+      <span class="cta-banner-kicker">DA EL SIGUIENTE PASO</span>
+      <strong>Quiero conocer<br /><span>la plataforma.</span></strong>
+      <span class="cta-banner-pill">Empezar ahora <span aria-hidden="true">↗</span></span>
+      <span class="cta-banner-note">Explora el panel con datos de demostración.</span>
+    </span>
+    <svg class="cta-scooter" viewBox="0 0 260 180" aria-hidden="true">
+      <path d="M10 166h240" stroke="#031e2c" stroke-width="3" stroke-dasharray="2 14" stroke-linecap="round" />
+      <path d="M0 70h36M12 92h30M0 114h24" stroke="#4cc7ae" stroke-width="6" stroke-linecap="round" />
+      <path d="M70 106v20M114 106v20" stroke="#031e2c" stroke-width="4" />
+      <rect x="54" y="44" width="76" height="62" rx="12" fill="#4cc7ae" />
+      <path d="M54 66h76" stroke="#031e2c" stroke-width="4" />
+      <path d="M80 44v-8h24v8" fill="none" stroke="#031e2c" stroke-width="4" stroke-linejoin="round" />
+      <path d="M56 130a28 28 0 0 1 56 0z" fill="#186b87" />
+      <path d="M60 128h86l30-60h22" fill="none" stroke="#031e2c" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M178 70l26 62" stroke="#031e2c" stroke-width="10" stroke-linecap="round" />
+      <path d="M192 58h28" stroke="#186b87" stroke-width="10" stroke-linecap="round" />
+      <circle cx="84" cy="136" r="22" fill="#ffffff" stroke="#031e2c" stroke-width="9" />
+      <circle cx="204" cy="136" r="22" fill="#ffffff" stroke="#031e2c" stroke-width="9" />
+      <circle cx="84" cy="136" r="5" fill="#031e2c" />
+      <circle cx="204" cy="136" r="5" fill="#031e2c" />
+    </svg>
+  </a>
 </section>
 <section class="principles" data-reveal>
   <article>
     <span>01</span>
-    <h3>Tu marca, al frente.</h3>
+    <h3>Tu restaurante primero.</h3>
     <p>El protagonismo siempre será de tu restaurante.</p>
   </article>
   <article>
     <span>02</span>
-    <h3>Simple desde el inicio.</h3>
-    <p>Una experiencia que se entiende al recorrerla.</p>
+    <h3>Más claridad en cada pedido.</h3>
+    <p>Una experiencia intuitiva que te guía sin esfuerzo.</p>
   </article>
   <article>
     <span>03</span>
@@ -295,17 +655,4 @@
       </p>
     </details>
   </div>
-</section>
-<section class="closing-section" data-reveal>
-  <p class="eyebrow">TU SIGUIENTE CAPÍTULO</p>
-  <h2>Tu sabor merece<br />llegar más lejos.</h2>
-  <p>Descubre cómo podría verse el siguiente paso de tu restaurante.</p>
-  <div class="actions">
-    <a class="button light" routerLink="/r/sabor-verde"
-      >Ver la experiencia <span aria-hidden="true">↗</span></a
-    ><a class="text-link" routerLink="/admin/login"
-      >Iniciar sesión <span aria-hidden="true">→</span></a
-    >
-  </div>
-  <span class="closing-asterisk" aria-hidden="true">✳</span>
 </section>

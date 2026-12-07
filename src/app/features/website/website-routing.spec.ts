@@ -11,7 +11,7 @@ describe('Website navigation', () => {
   it('opens the corporate home by default and preserves login and restaurant access', async () => {
     const harness = await RouterTestingHarness.create('/');
     expect(harness.routeNativeElement?.querySelector('h1')?.textContent).toContain(
-      'Tu restaurante.',
+      'Tu negocio vende.',
     );
     expect(harness.routeNativeElement?.querySelector('a[href="/admin/login"]')).not.toBeNull();
     expect(harness.routeNativeElement?.querySelector('a[href="/r/sabor-verde"]')).not.toBeNull();

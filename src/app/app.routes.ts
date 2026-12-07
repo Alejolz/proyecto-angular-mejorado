@@ -6,28 +6,28 @@ export const routes: Routes = [
 		path: '',
 		loadComponent: () => import('./features/website/website-layout.component').then((m) => m.WebsiteLayoutComponent),
 		children: [
-			{ path: '', pathMatch: 'full', title: 'Plataforma | Tu restaurante, más conectado', loadComponent: () => import('./features/website/home-page.component').then((m) => m.HomePageComponent) },
-			{ path: 'privacidad', title: 'Tratamiento de datos | Plataforma', data: { document: 'privacy' }, loadComponent: () => import('./features/website/legal-page.component').then((m) => m.LegalPageComponent) },
-			{ path: 'terminos', title: 'Términos de uso | Plataforma', data: { document: 'terms' }, loadComponent: () => import('./features/website/legal-page.component').then((m) => m.LegalPageComponent) },
-			{ path: 'cookies', title: 'Cookies y tecnologías | Plataforma', data: { document: 'cookies' }, loadComponent: () => import('./features/website/legal-page.component').then((m) => m.LegalPageComponent) },
+			{ path: '', pathMatch: 'full', title: 'Savor Ya | Tu restaurante, más conectado', loadComponent: () => import('./features/website/home-page.component').then((m) => m.HomePageComponent) },
+			{ path: 'privacidad', title: 'Tratamiento de datos | Savor Ya', data: { document: 'privacy' }, loadComponent: () => import('./features/website/legal-page.component').then((m) => m.LegalPageComponent) },
+			{ path: 'terminos', title: 'Términos de uso | Savor Ya', data: { document: 'terms' }, loadComponent: () => import('./features/website/legal-page.component').then((m) => m.LegalPageComponent) },
+			{ path: 'cookies', title: 'Cookies y tecnologías | Savor Ya', data: { document: 'cookies' }, loadComponent: () => import('./features/website/legal-page.component').then((m) => m.LegalPageComponent) },
 		],
 	},
 	{
 		path: 'r/:slug',
-		title: 'Carta del restaurante | Plataforma',
+		title: 'Carta del restaurante | Savor Ya',
 		loadComponent: () =>
 			import('./features/public-order/public-order-page.component').then((page) => page.PublicOrderPageComponent),
 	},
 	{
 		path: 'admin/login',
-		title: 'Iniciar sesión | Plataforma',
+		title: 'Iniciar sesión | Savor Ya',
 		canActivate: [redirectSignedInAdmin],
 		loadComponent: () =>
 			import('./features/admin/auth/admin-login-page.component').then((page) => page.AdminLoginPageComponent),
 	},
 	{
 		path: 'admin',
-		title: 'Panel del restaurante | Plataforma',
+		title: 'Panel del restaurante | Savor Ya',
 		canActivate: [requireAdminSession],
 		canActivateChild: [requireAdminSession],
 		loadComponent: () =>
