@@ -1,6 +1,6 @@
 # Sitio corporativo
 
-`/` presenta la empresa bajo el nombre provisional **Plataforma**. El panel permanece en `/admin` y las cartas de restaurantes en `/r/:slug`.
+`/` presenta la empresa con el nombre **Savor Ya**. El panel permanece en `/admin` y las cartas de restaurantes en `/r/:slug`.
 
 - `website-layout.component.*`: navegación y footer compartidos.
 - `home-page.component.*`: portada, ilustraciones HTML/CSS, animaciones de entrada y preguntas frecuentes.

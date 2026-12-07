@@ -1,0 +1,227 @@
+/* Tramo entre Beneficios y Cómo funciona */
+.gain-icon svg,
+.audience svg,
+.hub-flow svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.benefits-section .demo-caption {
+  margin-bottom: 0;
+}
+.gains {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  max-width: 1136px;
+  margin: 40px auto 72px;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+.gains li {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 28px;
+  border-radius: 26px;
+  background: #ffffff;
+  border: 1px solid #dfe7ea;
+  transition: transform 0.3s ease;
+}
+.gains li:hover {
+  transform: translateY(-6px);
+}
+.gains li:last-child {
+  background: #a0eba1;
+  border-color: #a0eba1;
+}
+.gain-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #031e2c;
+  color: #a0eba1;
+}
+.gain-icon svg {
+  width: 28px;
+  height: 28px;
+}
+.gains strong {
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+.gains small {
+  display: block;
+  font-size: 34px;
+  font-style: italic;
+  font-weight: 300;
+  color: #186b87;
+}
+.gains li:last-child small {
+  color: #031e2c;
+}
+
+.audience {
+  padding: 54px 5vw;
+  background: #031e2c;
+  color: #ffffff;
+  text-align: center;
+}
+.audience p {
+  margin: 0 0 28px;
+  font-size: clamp(18px, 2vw, 24px);
+  font-style: italic;
+  font-weight: 300;
+  color: #a0eba1;
+}
+.audience ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.audience li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 24px;
+  border: 1px solid #186b87;
+  border-radius: 980px;
+  font-size: 16px;
+  font-weight: 600;
+  transition:
+    background 0.3s ease,
+    color 0.3s ease;
+}
+.audience li:hover {
+  background: #4cc7ae;
+  color: #031e2c;
+}
+.audience svg {
+  width: 22px;
+  height: 22px;
+}
+
+.features-section.section-space {
+  padding-top: 72px;
+}
+.hub {
+  margin-bottom: 24px;
+  padding: clamp(32px, 5vw, 64px) clamp(22px, 5vw, 64px);
+  border-radius: 36px;
+  background: #ffffff;
+  border: 1px solid #dfe7ea;
+  text-align: center;
+}
+.hub .eyebrow {
+  display: inline-block;
+  margin: 0;
+  padding: 6px 16px;
+  border-radius: 980px;
+  background: #e9f8ea;
+}
+.hub h2 {
+  max-width: 900px;
+  margin: 22px auto 16px;
+  font-size: clamp(30px, 4.2vw, 52px);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+}
+.hub h2 span {
+  color: #186b87;
+  font-style: italic;
+  font-weight: 300;
+}
+.hub-lead {
+  margin: 0;
+  font-size: 18px;
+  color: #33505e;
+}
+.hub-label {
+  margin: 44px 0 24px;
+  padding-top: 32px;
+  border-top: 1px dashed #bccbd2;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+.hub-flow {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.hub-flow li {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+}
+.hub-flow li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 36px;
+  left: calc(50% + 52px);
+  width: calc(100% - 104px);
+  border-top: 3px dotted #4cc7ae;
+}
+.hub-flow li > span {
+  display: grid;
+  place-items: center;
+  width: 74px;
+  height: 74px;
+  margin-bottom: 8px;
+  border-radius: 24px;
+  background: #031e2c;
+  color: #a0eba1;
+}
+.hub-flow svg {
+  width: 34px;
+  height: 34px;
+}
+.hub-flow strong {
+  font-size: 17px;
+}
+.hub-flow small {
+  font-size: 14px;
+  color: #557080;
+}
+
+@media (max-width: 900px) {
+  .gains {
+    grid-template-columns: 1fr;
+    margin-bottom: 50px;
+  }
+}
+@media (max-width: 600px) {
+  .hub-flow {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .hub-flow li:not(:last-child)::after {
+    display: none;
+  }
+}
+
+/* Paso 02: la respuesta y las notas deben leerse sobre blanco */
+.chat-art .chat-bubble.incoming {
+  background: #eef3f4;
+  color: #031e2c;
+}
+.chat-art .chat-heading,
+.chat-art .incoming > span {
+  color: #557080;
+}

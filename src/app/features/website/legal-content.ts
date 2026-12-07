@@ -12,7 +12,7 @@ export const LEGAL_DOCUMENTS: Record<string, LegalDocument> = {
     sections: [
       {
         title: '1. Identidad y alcance',
-        text: 'Plataforma es un nombre provisional. Están pendientes la razón social, identificación, domicilio y canal de atención del responsable del tratamiento. Los restaurantes son negocios independientes; sus responsabilidades y las de la plataforma se definirán según cada tratamiento y los acuerdos aplicables.',
+        text: 'Savor Ya es el nombre de la plataforma. Están pendientes la razón social, identificación, domicilio y canal de atención del responsable del tratamiento. Los restaurantes son negocios independientes; sus responsabilidades y las de la plataforma se definirán según cada tratamiento y los acuerdos aplicables.',
       },
       {
         title: '2. Información en la demostración',
@@ -50,7 +50,7 @@ export const LEGAL_DOCUMENTS: Record<string, LegalDocument> = {
       'Estas condiciones describen el alcance de la experiencia de demostración. La identidad del prestador y las condiciones comerciales están pendientes de definición.',
     sections: [
       {
-        title: '1. Qué es Plataforma',
+        title: '1. Qué es Savor Ya',
         text: 'Es un proyecto tecnológico para restaurantes. No es el restaurante que aparece en la carta de ejemplo. Cada negocio conserva su marca y será responsable de informar sus productos, precios, disponibilidad, condiciones de venta y entrega.',
       },
       {
