@@ -9,8 +9,8 @@
 	--line-strong: #d2ddd1;
 	--surface: #fff;
 	--page: #f5f7f3;
-	--font-display: 'Baloo 2', 'Trebuchet MS', sans-serif;
-	--font-body: 'Work Sans', 'Segoe UI', sans-serif;
+	--font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Segoe UI', Roboto, sans-serif;
+	--font-body: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Segoe UI', Roboto, sans-serif;
 	font-family: var(--font-body);
 	background: var(--page);
 	color: var(--ink);

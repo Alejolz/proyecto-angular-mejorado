@@ -5,7 +5,7 @@ import { RouterLink } from '@angular/router';
   selector: 'app-home-page',
   imports: [RouterLink],
   templateUrl: './home-page.component.html',
-  styleUrl: './home-page.component.css',
+  styleUrls: ['./home-page.component.css', './home-page.sections.css', './home-page.bridge.css'],
 })
 export class HomePageComponent {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
