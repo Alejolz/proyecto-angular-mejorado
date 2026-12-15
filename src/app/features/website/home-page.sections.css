@@ -7,8 +7,7 @@ h3 {
   font-family: var(--font-display);
 }
 .eyebrow,
-.step,
-.intro-strip p {
+.step {
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.08em;
@@ -20,10 +19,6 @@ h3 {
 }
 
 /* Hero: solo mensaje, grande y directo */
-.hero {
-  padding-top: 110px;
-  padding-bottom: 120px;
-}
 h1 {
   font-size: clamp(46px, 7vw, 96px);
   font-weight: 700;
@@ -55,13 +50,6 @@ h1 > span {
   font-size: 16px;
   font-weight: 600;
   letter-spacing: -0.01em;
-}
-.primary {
-  background: #186b87;
-  box-shadow: 0 10px 24px -10px #186b8799;
-}
-.primary:hover {
-  background: #0e4f66;
 }
 .text-link {
   font-size: 16px;
@@ -303,7 +291,7 @@ h1 > span {
   font-size: 13px;
   font-weight: 600;
   box-shadow: 0 14px 30px -12px rgb(3 30 44 / 70%);
-  animation: inbox-bounce 2.6s ease-in-out infinite;
+  animation: inbox-bounce 1.3s ease-in-out 1;
 }
 .inbox-alert i {
   display: inline-block;
@@ -327,73 +315,6 @@ h1 > span {
 /* ============================================================
    3. Dolores: cuatro tarjetas con ícono y número
    ============================================================ */
-.pains-section {
-  padding-top: 40px;
-}
-.pain-grid {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 18px;
-}
-.pain-grid li {
-  position: relative;
-  overflow: hidden;
-  padding: 30px 26px 32px;
-  background: #ffffff;
-  border: 1px solid #dfe7ea;
-  border-radius: 24px;
-  transition:
-    transform 0.35s ease,
-    box-shadow 0.35s ease;
-}
-.pain-grid li::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 0;
-  height: 3px;
-  background: #4cc7ae;
-  transition: width 0.45s ease;
-}
-.pain-grid li:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 34px 60px -40px rgb(3 30 44 / 50%);
-}
-.pain-grid li:hover::before {
-  width: 100%;
-}
-.pain-grid li:hover .icon-tile {
-  background: #4cc7ae;
-  color: #ffffff;
-}
-.pain-num {
-  position: absolute;
-  top: 26px;
-  right: 26px;
-  font-size: 13px;
-  font-weight: 600;
-  color: #bccbd2;
-}
-.pain-grid .icon-tile {
-  margin-bottom: 28px;
-}
-.pain-grid h3 {
-  margin: 0 0 10px;
-  font-size: 19px;
-  font-weight: 650;
-  letter-spacing: -0.02em;
-  line-height: 1.25;
-}
-.pain-grid p {
-  margin: 0;
-  font-size: 15px;
-  line-height: 1.55;
-  color: #33505e;
-}
 
 /* ============================================================
    4. Beneficios: el tablero de ejemplo con su mensaje
@@ -718,18 +639,20 @@ h1 > span {
   gap: 18px 40px;
   margin-top: 90px;
   padding: clamp(36px, 6vw, 80px);
-  background: #ffffff;
-  border: 1px solid #dfe7ea;
+  background: #e9f8ea;
+  border: 0;
   border-radius: 40px;
   color: #031e2c;
   text-decoration: none;
-  box-shadow: 0 60px 100px -70px rgb(3 30 44 / 55%);
+  box-shadow: none;
   transition:
     border-color 0.3s ease,
     transform 0.3s ease;
+  position: relative;
+  overflow: hidden;
 }
 .cta-banner:hover {
-  border-color: #186b8788;
+  border-color: transparent;
   transform: translateY(-4px);
 }
 .cta-banner-kicker {
@@ -753,21 +676,6 @@ h1 > span {
   font-size: 15px;
   color: #557080;
 }
-.principles article > span {
-  font-size: 13px;
-  font-weight: 600;
-  color: #186b87;
-}
-.principles h3 {
-  font-size: 21px;
-  font-weight: 650;
-  letter-spacing: -0.02em;
-  line-height: 1.25;
-}
-.principles p {
-  font-size: 15px;
-  line-height: 1.55;
-}
 .faq-list summary {
   font-size: 17px;
   font-weight: 600;
@@ -787,21 +695,11 @@ h1 > span {
     grid-template-columns: 1fr;
     gap: 50px;
   }
-  .pain-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
 }
 @media (max-width: 700px) {
-  .hero {
-    padding-top: 60px;
-    padding-bottom: 70px;
-  }
   .button {
     font-size: 15px;
     padding: 15px 24px;
-  }
-  .pain-grid {
-    grid-template-columns: 1fr;
   }
   .inbox-mock {
     transform: none;
@@ -850,9 +748,10 @@ h1 > span {
   margin: 0 0 18px;
 }
 .hero h1 {
-  margin: 0 0 44px;
-  font-size: clamp(48px, 7.4vw, 108px);
-  line-height: 0.94;
+  margin: 0 0 32px;
+  font-size: clamp(34px, 5.2vw, 72px);
+  line-height: 1;
+  overflow-wrap: break-word;
   letter-spacing: -0.045em;
   color: #031e2c;
 }
@@ -865,7 +764,6 @@ h1 > span {
 }
 .h1-strong {
   font-weight: 800;
-  text-transform: uppercase;
 }
 .h1-soft {
   font-style: italic;
@@ -1173,14 +1071,6 @@ h1 > span {
   background: #dcf5de;
   color: #186b87;
 }
-.pain-grid li:hover .icon-tile {
-  background: #031e2c;
-  color: #a0eba1;
-}
-.pain-grid li::before {
-  background: #4cc7ae;
-  height: 4px;
-}
 .problem-list li:hover {
   border-color: #4cc7ae;
 }
@@ -1197,17 +1087,6 @@ h1 > span {
 }
 
 /* Banner final */
-.cta-banner {
-  position: relative;
-  overflow: hidden;
-  grid-template-columns: 1fr auto;
-  background: #e9f8ea;
-  border: 0;
-  box-shadow: none;
-}
-.cta-banner:hover {
-  border-color: transparent;
-}
 .cta-squiggle {
   opacity: 0.8;
 }
@@ -1275,38 +1154,12 @@ h1 > span {
     width: 270px;
     height: 550px;
   }
-  .cta-banner {
-    grid-template-columns: 1fr;
-  }
   .about-illustration {
     max-width: 220px;
   }
 }
 
 /* Ajustes tras revisión visual */
-.stage-caption,
-.demo-label,
-.mock-heading small {
-  color: #557080;
-}
-.stage-caption strong {
-  color: #031e2c;
-}
-.food-art {
-  background: #e9f8ea;
-}
-.leaf {
-  background: #4cc7ae;
-}
-.leaf-two {
-  background: #a0eba1;
-}
-.leaf-three {
-  background: #186b87;
-}
-.tomato {
-  background: #031e2c;
-}
 .hero-squiggle {
   stroke: #c3f1c4;
   stroke-width: 22;
@@ -1320,8 +1173,4 @@ h1,
 h2,
 h3 {
   text-wrap: balance;
-}
-.mock-brand {
-  display: inline-flex;
-  font-size: 15px;
 }

@@ -57,7 +57,7 @@ import { LEGAL_DOCUMENTS } from './legal-content';
       text-underline-offset: 4px;
     }
     a:focus-visible {
-      outline: 3px solid #4cc7ae;
+      outline: 3px solid #186b87;
       outline-offset: 5px;
     }
     .back-link {

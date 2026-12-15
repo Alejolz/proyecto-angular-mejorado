@@ -1,10 +1,9 @@
 import { afterNextRender, Component, DestroyRef, ElementRef, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { BrandLogoComponent } from './brand-logo.component';
 
 @Component({
   selector: 'app-home-page',
-  imports: [RouterLink, BrandLogoComponent],
+  imports: [RouterLink],
   templateUrl: './home-page.component.html',
   styleUrls: ['./home-page.component.css', './home-page.sections.css', './home-page.bridge.css'],
 })
